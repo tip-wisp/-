@@ -1,0 +1,142 @@
+[
+  {
+    "anchor": "t1",
+    "label": "rows_in",
+    "value": 19,
+    "source": "case.rows",
+    "formula": "len(rows)"
+  },
+  {
+    "anchor": "t2",
+    "label": "duplicates_removed",
+    "value": 1,
+    "source": "case.rows",
+    "formula": "len(rows) - len(dedup)"
+  },
+  {
+    "anchor": "t3",
+    "label": "rows_out",
+    "value": 18,
+    "source": "cleaned_rows",
+    "formula": "len(cleaned)"
+  },
+  {
+    "anchor": "t4",
+    "label": "missing_total",
+    "value": 1,
+    "source": "case.rows",
+    "formula": "count of empty cells"
+  },
+  {
+    "anchor": "t5",
+    "label": "outlier_total",
+    "value": 2,
+    "source": "case.rows",
+    "formula": "count outside fences"
+  },
+  {
+    "anchor": "t6",
+    "label": "sepal_length~species.statistic",
+    "value": 10.185094185094187,
+    "source": "sepal_length",
+    "formula": "kruskal-wallis"
+  },
+  {
+    "anchor": "t7",
+    "label": "sepal_length~species.pvalue",
+    "value": 0.006142354799292926,
+    "source": "sepal_length",
+    "formula": "kruskal-wallis"
+  },
+  {
+    "anchor": "t8",
+    "label": "sepal_width~species.statistic",
+    "value": 7.243710691823888,
+    "source": "sepal_width",
+    "formula": "kruskal-wallis"
+  },
+  {
+    "anchor": "t9",
+    "label": "sepal_width~species.pvalue",
+    "value": 0.026733031431917964,
+    "source": "sepal_width",
+    "formula": "kruskal-wallis"
+  },
+  {
+    "anchor": "t10",
+    "label": "petal_length~species.statistic",
+    "value": 15.236514522821567,
+    "source": "petal_length",
+    "formula": "kruskal-wallis"
+  },
+  {
+    "anchor": "t11",
+    "label": "petal_length~species.pvalue",
+    "value": 0.0004913974626461481,
+    "source": "petal_length",
+    "formula": "kruskal-wallis"
+  },
+  {
+    "anchor": "t12",
+    "label": "sepal_length~sepal_width.statistic",
+    "value": -0.40901059954780955,
+    "source": "sepal_length",
+    "formula": "pearson-r"
+  },
+  {
+    "anchor": "t13",
+    "label": "sepal_length~sepal_width.pvalue",
+    "value": 0.10306435207994635,
+    "source": "sepal_length",
+    "formula": "pearson-r"
+  },
+  {
+    "anchor": "t14",
+    "label": "sepal_length~sepal_width.effect",
+    "value": -0.40901059954780955,
+    "source": "sepal_length",
+    "formula": "pearson-r"
+  },
+  {
+    "anchor": "t15",
+    "label": "sepal_length~petal_length.statistic",
+    "value": 0.5126162581870305,
+    "source": "sepal_length",
+    "formula": "pearson-r"
+  },
+  {
+    "anchor": "t16",
+    "label": "sepal_length~petal_length.pvalue",
+    "value": 0.03537489024023488,
+    "source": "sepal_length",
+    "formula": "pearson-r"
+  },
+  {
+    "anchor": "t17",
+    "label": "sepal_length~petal_length.effect",
+    "value": 0.5126162581870305,
+    "source": "sepal_length",
+    "formula": "pearson-r"
+  },
+  {
+    "anchor": "t18",
+    "label": "sepal_width~petal_length.statistic",
+    "value": -0.3686181488561518,
+    "source": "sepal_width",
+    "formula": "pearson-r"
+  },
+  {
+    "anchor": "t19",
+    "label": "sepal_width~petal_length.pvalue",
+    "value": 0.1322642239599805,
+    "source": "sepal_width",
+    "formula": "pearson-r"
+  },
+  {
+    "anchor": "t20",
+    "label": "sepal_width~petal_length.effect",
+    "value": -0.3686181488561518,
+    "source": "sepal_width",
+    "formula": "pearson-r"
+  }
+]

@@ -1,0 +1,6 @@
+{"step": "import", "status": "success", "ts": 1797260100.0501359, "n_rows": 19, "n_cols": 4, "source": {"key": "records", "kind": "list_of_records"}}
+{"step": "align", "status": "success", "ts": 1797260100.051428, "n_fields": 4, "n_notes": 0}
+{"step": "clean", "status": "success", "ts": 1797260100.0518343, "rows_in": 19, "rows_out": 18, "duplicates_removed": 1}
+{"step": "analyze", "status": "success", "ts": 1797260100.1201837, "n_analyses": 6, "self_check": true}
+{"step": "visualize", "status": "success", "ts": 1797260100.123892, "n_figures": 6, "consistency": true}
+{"step": "report", "status": "success", "ts": 1797260100.124261, "n_traceable": 20, "backfill_self_check": true}

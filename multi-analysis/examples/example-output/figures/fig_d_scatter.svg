@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="89mm" height="66.1143mm" viewBox="0 0 700 520">
+<text x="350" y="28" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold">sepal_width vs sepal_length</text>
+  <line x1="78" y1="56" x2="676" y2="56" stroke="#000000" stroke-width="1"/>
+  <line x1="78" y1="446" x2="676" y2="446" stroke="#000000" stroke-width="1"/>
+  <line x1="78" y1="56" x2="78" y2="446" stroke="#000000" stroke-width="1"/>
+  <line x1="676" y1="56" x2="676" y2="446" stroke="#000000" stroke-width="1"/>
+  <line x1="136.5" y1="446" x2="136.5" y2="451" stroke="#000000" stroke-width="1"/>
+  <line x1="136.5" y1="56" x2="136.5" y2="446" stroke="#e0e0e0" stroke-width="0.7"/>
+  <text x="136.5" y="466" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000" font-weight="normal">5</text>
+  <line x1="241.1" y1="446" x2="241.1" y2="451" stroke="#000000" stroke-width="1"/>
+  <line x1="241.1" y1="56" x2="241.1" y2="446" stroke="#e0e0e0" stroke-width="0.7"/>
+  <text x="241.1" y="466" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000" font-weight="normal">6</text>
+  <line x1="345.6" y1="446" x2="345.6" y2="451" stroke="#000000" stroke-width="1"/>
+  <line x1="345.6" y1="56" x2="345.6" y2="446" stroke="#e0e0e0" stroke-width="0.7"/>
+  <text x="345.6" y="466" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000" font-weight="normal">7</text>
+  <line x1="450.2" y1="446" x2="450.2" y2="451" stroke="#000000" stroke-width="1"/>
+  <line x1="450.2" y1="56" x2="450.2" y2="446" stroke="#e0e0e0" stroke-width="0.7"/>
+  <text x="450.2" y="466" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000" font-weight="normal">8</text>
+  <line x1="554.7" y1="446" x2="554.7" y2="451" stroke="#000000" stroke-width="1"/>
+  <line x1="554.7" y1="56" x2="554.7" y2="446" stroke="#e0e0e0" stroke-width="0.7"/>
+  <text x="554.7" y="466" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000" font-weight="normal">9</text>
+  <line x1="659.3" y1="446" x2="659.3" y2="451" stroke="#000000" stroke-width="1"/>
+  <line x1="659.3" y1="56" x2="659.3" y2="446" stroke="#e0e0e0" stroke-width="0.7"/>
+  <text x="659.3" y="466" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000" font-weight="normal">10</text>
+  <line x1="73" y1="384" x2="78" y2="384" stroke="#000000" stroke-width="1"/>
+  <line x1="78" y1="384" x2="676" y2="384" stroke="#e0e0e0" stroke-width="0.7"/>
+  <text x="70" y="388" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#000000" font-weight="normal">2.5</text>
+  <line x1="73" y1="273.2" x2="78" y2="273.2" stroke="#000000" stroke-width="1"/>
+  <line x1="78" y1="273.2" x2="676" y2="273.2" stroke="#e0e0e0" stroke-width="0.7"/>
+  <text x="70" y="277.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#000000" font-weight="normal">3</text>
+  <line x1="73" y1="162.4" x2="78" y2="162.4" stroke="#000000" stroke-width="1"/>
+  <line x1="78" y1="162.4" x2="676" y2="162.4" stroke="#e0e0e0" stroke-width="0.7"/>
+  <text x="70" y="166.4" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#000000" font-weight="normal">3.5</text>
+  <text x="377" y="496" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#000000" font-weight="normal">sepal_length (cm)</text>
+  <text x="16" y="251" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#000000" transform="rotate(-90 16 251)">sepal_width (cm)</text>
+  <circle cx="147" cy="162.4" r="3.3" fill="#0072B2" stroke="none" stroke-width="1"/>
+  <circle cx="126.1" cy="273.2" r="3.3" fill="#0072B2" stroke="none" stroke-width="1"/>
+  <circle cx="105.2" cy="228.8" r="3.3" fill="#0072B2" stroke="none" stroke-width="1"/>
+  <circle cx="136.5" cy="140.2" r="3.3" fill="#0072B2" stroke="none" stroke-width="1"/>
+  <circle cx="178.4" cy="73.73" r="3.3" fill="#0072B2" stroke="none" stroke-width="1"/>
+  <rect x="342.3" y="225.5" width="6.6" height="6.6" fill="#E69F00" stroke="none" stroke-width="1" rx="0"/>
+  <rect x="279.6" y="225.5" width="6.6" height="6.6" fill="#E69F00" stroke="none" stroke-width="1" rx="0"/>
+  <rect x="331.9" y="247.7" width="6.6" height="6.6" fill="#E69F00" stroke="none" stroke-width="1" rx="0"/>
+  <rect x="185.5" y="425" width="6.6" height="6.6" fill="#E69F00" stroke="none" stroke-width="1" rx="0"/>
+  <rect x="290.1" y="314.2" width="6.6" height="6.6" fill="#E69F00" stroke="none" stroke-width="1" rx="0"/>
+  <rect x="206.4" y="314.2" width="6.6" height="6.6" fill="#E69F00" stroke="none" stroke-width="1" rx="0"/>
+  <path d="M 272.5 201.2 L 278 206.7 L 272.5 212.2 L 267 206.7 Z" fill="#009E73" stroke="#000000" stroke-width="1.5"/>
+  <path d="M 220.2 334.1 L 225.7 339.6 L 220.2 345.1 L 214.7 339.6 Z" fill="#009E73" stroke="#000000" stroke-width="1.5"/>
+  <path d="M 356.1 267.7 L 361.6 273.2 L 356.1 278.7 L 350.6 273.2 Z" fill="#009E73" stroke="#000000" stroke-width="1.5"/>
+  <path d="M 272.5 289.8 L 278 295.3 L 272.5 300.8 L 267 295.3 Z" fill="#009E73" stroke="#000000" stroke-width="1.5"/>
+  <path d="M 293.4 267.7 L 298.9 273.2 L 293.4 278.7 L 287.9 273.2 Z" fill="#009E73" stroke="#000000" stroke-width="1.5"/>
+  <path d="M 648.8 267.7 L 654.3 273.2 L 648.8 278.7 L 643.3 273.2 Z" fill="#009E73" stroke="#000000" stroke-width="1.5"/>
+  <circle cx="147" cy="162.4" r="3.3" fill="#0072B2" stroke="none" stroke-width="1"/>
+  <rect x="580" y="56" width="94" height="74" fill="#ffffff" stroke="#cccccc" stroke-width="0.8" rx="3"/>
+  <circle cx="594" cy="58" r="3.6" fill="#0072B2" stroke="none" stroke-width="1"/>
+  <text x="608" y="62" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#000000" font-weight="normal">setosa</text>
+  <rect x="590.4" y="76.4" width="7.2" height="7.2" fill="#E69F00" stroke="none" stroke-width="1" rx="0"/>
+  <text x="608" y="84" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#000000" font-weight="normal">versicolor</text>
+  <path d="M 594 96 L 600 102 L 594 108 L 588 102 Z" fill="#009E73" stroke="#000000" stroke-width="1.5"/>
+  <text x="608" y="106" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#000000" font-weight="normal">virginica</text>
+</svg>

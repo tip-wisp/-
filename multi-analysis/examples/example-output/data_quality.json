@@ -1,0 +1,39 @@
+{
+  "missing": {
+    "species": 0,
+    "sepal_length": 1,
+    "sepal_width": 0,
+    "petal_length": 0
+  },
+  "missing_total": 1,
+  "outliers": {
+    "sepal_length": [
+      {
+        "value": 9.9,
+        "method": "tukey_1.5iqr",
+        "reason": "outside Tukey fences",
+        "kept": true
+      }
+    ],
+    "sepal_width": [
+      {
+        "value": 2.3,
+        "method": "tukey_1.5iqr",
+        "reason": "outside Tukey fences",
+        "kept": true
+      }
+    ],
+    "petal_length": []
+  },
+  "outlier_total": 2,
+  "duplicates": {
+    "keys": [
+      "species",
+      "sepal_length",
+      "sepal_width",
+      "petal_length"
+    ],
+    "groups": 1,
+    "removed": 1
+  }
+}

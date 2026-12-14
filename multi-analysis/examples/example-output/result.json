@@ -1,0 +1,1358 @@
+{
+  "case_id": "example-iris-multi",
+  "analyses": [
+    {
+      "id": "sepal_length~species",
+      "design": "multi-group",
+      "outcome": "sepal_length",
+      "factor": "species",
+      "group_levels": [
+        "setosa",
+        "versicolor",
+        "virginica"
+      ],
+      "test": {
+        "method": "kruskal-wallis",
+        "statistic": 10.185094185094187,
+        "pvalue": 0.006142354799292926,
+        "df": 2,
+        "k": 3,
+        "n_total": 17
+      },
+      "effect_size": {
+        "name": "epsilon-squared",
+        "epsilon_squared": 0.6365683865683867,
+        "ci_epsilon_squared": {
+          "lo": 0.6311881188118812,
+          "hi": 0.8099452170248633,
+          "n_boot": 2000,
+          "n_valid": 2000,
+          "seed": 0,
+          "method": "stratified-percentile-bootstrap"
+        },
+        "note": "rank-based; H/(n-1), where H is the Kruskal-Wallis statistic"
+      },
+      "posthoc": [
+        {
+          "pair": [
+            "setosa",
+            "versicolor"
+          ],
+          "test": {
+            "method": "mann-whitney-u",
+            "statistic": 0.0,
+            "pvalue": 0.008113117265565739,
+            "u1": 0.0,
+            "u2": 30.0,
+            "n1": 5,
+            "n2": 6,
+            "z": -2.647325694608303,
+            "alternative": "two-sided"
+          },
+          "effect_size": {
+            "name": "rank-biserial",
+            "value": -1.0,
+            "u1": 0.0,
+            "n1": 5,
+            "n2": 6,
+            "interpretation": "a > b tendency (+1 to -1)"
+          },
+          "p_holm": 0.023908239072365056,
+          "p_bh": 0.012169675898348609
+        },
+        {
+          "pair": [
+            "setosa",
+            "virginica"
+          ],
+          "test": {
+            "method": "mann-whitney-u",
+            "statistic": 0.0,
+            "pvalue": 0.007969413024121685,
+            "u1": 0.0,
+            "u2": 30.0,
+            "n1": 5,
+            "n2": 6,
+            "z": -2.653362933223299,
+            "alternative": "two-sided"
+          },
+          "effect_size": {
+            "name": "rank-biserial",
+            "value": -1.0,
+            "u1": 0.0,
+            "n1": 5,
+            "n2": 6,
+            "interpretation": "a > b tendency (+1 to -1)"
+          },
+          "p_holm": 0.023908239072365056,
+          "p_bh": 0.012169675898348609
+        },
+        {
+          "pair": [
+            "versicolor",
+            "virginica"
+          ],
+          "test": {
+            "method": "mann-whitney-u",
+            "statistic": 14.5,
+            "pvalue": 0.6297540975459626,
+            "u1": 14.5,
+            "u2": 21.5,
+            "n1": 6,
+            "n2": 6,
+            "z": -0.4820729884542206,
+            "alternative": "two-sided"
+          },
+          "effect_size": {
+            "name": "rank-biserial",
+            "value": -0.19444444444444442,
+            "u1": 14.5,
+            "n1": 6,
+            "n2": 6,
+            "interpretation": "a > b tendency (+1 to -1)"
+          },
+          "p_holm": 0.6297540975459626,
+          "p_bh": 0.6297540975459626
+        }
+      ],
+      "interpretation": "kruskal-wallis across 3 groups: statistic 10.1851, p=0.006142. epsilon^2 (rank-based) = 0.6366 (95% CI 0.6312..0.8099). At least one group differs (omnibus significant). Pairwise comparisons are corrected with Holm and Benjamini-Hochberg; report the corrected p-values.",
+      "assumptions": {
+        "normality": {
+          "setosa": null,
+          "versicolor": null,
+          "virginica": null
+        },
+        "homogeneity": {
+          "method": "brown-forsythe",
+          "center": "median",
+          "statistic": 0.9129979636905964,
+          "pvalue": 0.4239346378526053,
+          "df1": 2,
+          "df2": 14
+        }
+      },
+      "group_sizes": {
+        "setosa": 5,
+        "versicolor": 6,
+        "virginica": 6
+      },
+      "unit": "cm"
+    },
+    {
+      "id": "sepal_width~species",
+      "design": "multi-group",
+      "outcome": "sepal_width",
+      "factor": "species",
+      "group_levels": [
+        "setosa",
+        "versicolor",
+        "virginica"
+      ],
+      "test": {
+        "method": "kruskal-wallis",
+        "statistic": 7.243710691823888,
+        "pvalue": 0.026733031431917964,
+        "df": 2,
+        "k": 3,
+        "n_total": 18
+      },
+      "effect_size": {
+        "name": "epsilon-squared",
+        "epsilon_squared": 0.42610062893081696,
+        "ci_epsilon_squared": {
+          "lo": 0.1636460554371001,
+          "hi": 0.7488511841640154,
+          "n_boot": 2000,
+          "n_valid": 2000,
+          "seed": 0,
+          "method": "stratified-percentile-bootstrap"
+        },
+        "note": "rank-based; H/(n-1), where H is the Kruskal-Wallis statistic"
+      },
+      "posthoc": [
+        {
+          "pair": [
+            "setosa",
+            "versicolor"
+          ],
+          "test": {
+            "method": "mann-whitney-u",
+            "statistic": 32.0,
+            "pvalue": 0.02919245987280883,
+            "u1": 32.0,
+            "u2": 4.0,
+            "n1": 6,
+            "n2": 6,
+            "z": 2.180877749441063,
+            "alternative": "two-sided"
+          },
+          "effect_size": {
+            "name": "rank-biserial",
+            "value": 0.7777777777777777,
+            "u1": 32.0,
+            "n1": 6,
+            "n2": 6,
+            "interpretation": "a > b tendency (+1 to -1)"
+          },
+          "p_holm": 0.06746004752271739,
+          "p_bh": 0.043788689809213244
+        },
+        {
+          "pair": [
+            "setosa",
+            "virginica"
+          ],
+          "test": {
+            "method": "mann-whitney-u",
+            "statistic": 32.5,
+            "pvalue": 0.022486682507572464,
+            "u1": 32.5,
+            "u2": 3.5,
+            "n1": 6,
+            "n2": 6,
+            "z": 2.28204501896852,
+            "alternative": "two-sided"
+          },
+          "effect_size": {
+            "name": "rank-biserial",
+            "value": 0.8055555555555556,
+            "u1": 32.5,
+            "n1": 6,
+            "n2": 6,
+            "interpretation": "a > b tendency (+1 to -1)"
+          },
+          "p_holm": 0.06746004752271739,
+          "p_bh": 0.043788689809213244
+        },
+        {
+          "pair": [
+            "versicolor",
+            "virginica"
+          ],
+          "test": {
+            "method": "mann-whitney-u",
+            "statistic": 17.0,
+            "pvalue": 0.9355076744536179,
+            "u1": 17.0,
+            "u2": 19.0,
+            "n1": 6,
+            "n2": 6,
+            "z": -0.08091735937126872,
+            "alternative": "two-sided"
+          },
+          "effect_size": {
+            "name": "rank-biserial",
+            "value": -0.05555555555555558,
+            "u1": 17.0,
+            "n1": 6,
+            "n2": 6,
+            "interpretation": "a > b tendency (+1 to -1)"
+          },
+          "p_holm": 0.9355076744536179,
+          "p_bh": 0.935507674453618
+        }
+      ],
+      "interpretation": "kruskal-wallis across 3 groups: statistic 7.24371, p=0.02673. epsilon^2 (rank-based) = 0.4261 (95% CI 0.1636..0.7489). At least one group differs (omnibus significant). Pairwise comparisons are corrected with Holm and Benjamini-Hochberg; report the corrected p-values.",
+      "assumptions": {
+        "normality": {
+          "setosa": null,
+          "versicolor": null,
+          "virginica": null
+        },
+        "homogeneity": {
+          "method": "brown-forsythe",
+          "center": "median",
+          "statistic": 1.200716845878139,
+          "pvalue": 0.32831952489697935,
+          "df1": 2,
+          "df2": 15
+        }
+      },
+      "group_sizes": {
+        "setosa": 6,
+        "versicolor": 6,
+        "virginica": 6
+      },
+      "unit": "cm"
+    },
+    {
+      "id": "petal_length~species",
+      "design": "multi-group",
+      "outcome": "petal_length",
+      "factor": "species",
+      "group_levels": [
+        "setosa",
+        "versicolor",
+        "virginica"
+      ],
+      "test": {
+        "method": "kruskal-wallis",
+        "statistic": 15.236514522821567,
+        "pvalue": 0.0004913974626461481,
+        "df": 2,
+        "k": 3,
+        "n_total": 18
+      },
+      "effect_size": {
+        "name": "epsilon-squared",
+        "epsilon_squared": 0.8962655601659746,
+        "ci_epsilon_squared": {
+          "lo": 0.8971962616822423,
+          "hi": 0.9250535331905776,
+          "n_boot": 2000,
+          "n_valid": 2000,
+          "seed": 0,
+          "method": "stratified-percentile-bootstrap"
+        },
+        "note": "rank-based; H/(n-1), where H is the Kruskal-Wallis statistic"
+      },
+      "posthoc": [
+        {
+          "pair": [
+            "setosa",
+            "versicolor"
+          ],
+          "test": {
+            "method": "mann-whitney-u",
+            "statistic": 0.0,
+            "pvalue": 0.004697697489330022,
+            "u1": 0.0,
+            "u2": 36.0,
+            "n1": 6,
+            "n2": 6,
+            "z": -2.8270637492754522,
+            "alternative": "two-sided"
+          },
+          "effect_size": {
+            "name": "rank-biserial",
+            "value": -1.0,
+            "u1": 0.0,
+            "n1": 6,
+            "n2": 6,
+            "interpretation": "a > b tendency (+1 to -1)"
+          },
+          "p_holm": 0.014093092467990065,
+          "p_bh": 0.0049981247650823235
+        },
+        {
+          "pair": [
+            "setosa",
+            "virginica"
+          ],
+          "test": {
+            "method": "mann-whitney-u",
+            "statistic": 0.0,
+            "pvalue": 0.004771821713797086,
+            "u1": 0.0,
+            "u2": 36.0,
+            "n1": 6,
+            "n2": 6,
+            "z": -2.822046773273564,
+            "alternative": "two-sided"
+          },
+          "effect_size": {
+            "name": "rank-biserial",
+            "value": -1.0,
+            "u1": 0.0,
+            "n1": 6,
+            "n2": 6,
+            "interpretation": "a > b tendency (+1 to -1)"
+          },
+          "p_holm": 0.014093092467990065,
+          "p_bh": 0.0049981247650823235
+        },
+        {
+          "pair": [
+            "versicolor",
+            "virginica"
+          ],
+          "test": {
+            "method": "mann-whitney-u",
+            "statistic": 0.0,
+            "pvalue": 0.0049981247650823235,
+            "u1": 0.0,
+            "u2": 36.0,
+            "n1": 6,
+            "n2": 6,
+            "z": -2.8071546019170954,
+            "alternative": "two-sided"
+          },
+          "effect_size": {
+            "name": "rank-biserial",
+            "value": -1.0,
+            "u1": 0.0,
+            "n1": 6,
+            "n2": 6,
+            "interpretation": "a > b tendency (+1 to -1)"
+          },
+          "p_holm": 0.014093092467990065,
+          "p_bh": 0.0049981247650823235
+        }
+      ],
+      "interpretation": "kruskal-wallis across 3 groups: statistic 15.2365, p=0.0004914. epsilon^2 (rank-based) = 0.8963 (95% CI 0.8972..0.9251). At least one group differs (omnibus significant). Pairwise comparisons are corrected with Holm and Benjamini-Hochberg; report the corrected p-values.",
+      "assumptions": {
+        "normality": {
+          "setosa": null,
+          "versicolor": null,
+          "virginica": null
+        },
+        "homogeneity": {
+          "method": "brown-forsythe",
+          "center": "median",
+          "statistic": 1.6933867735470969,
+          "pvalue": 0.2172165882852839,
+          "df1": 2,
+          "df2": 15
+        }
+      },
+      "group_sizes": {
+        "setosa": 6,
+        "versicolor": 6,
+        "virginica": 6
+      },
+      "unit": "cm"
+    },
+    {
+      "id": "sepal_length~sepal_width",
+      "design": "correlation",
+      "outcome": "sepal_length",
+      "correlated_with": "sepal_width",
+      "test": {
+        "method": "pearson-r",
+        "statistic": -0.40901059954780955,
+        "pvalue": 0.10306435207994635,
+        "df": 15,
+        "n": 17
+      },
+      "effect_size": {
+        "name": "pearson-r",
+        "value": -0.40901059954780955,
+        "ci": [
+          -0.7434929716066854,
+          0.08916251963546017
+        ],
+        "ci_method": "fisher-z"
+      },
+      "interpretation": "pearson-r r = -0.409, p=0.1031 (moderate association). Correlation is not causation and the CI describes the estimate's precision, not the spread of individual observations."
+    },
+    {
+      "id": "sepal_length~petal_length",
+      "design": "correlation",
+      "outcome": "sepal_length",
+      "correlated_with": "petal_length",
+      "test": {
+        "method": "pearson-r",
+        "statistic": 0.5126162581870305,
+        "pvalue": 0.03537489024023488,
+        "df": 15,
+        "n": 17
+      },
+      "effect_size": {
+        "name": "pearson-r",
+        "value": 0.5126162581870305,
+        "ci": [
+          0.042424246014244126,
+          0.7969126482984488
+        ],
+        "ci_method": "fisher-z"
+      },
+      "interpretation": "pearson-r r = 0.5126, p=0.03537 (large association). Correlation is not causation and the CI describes the estimate's precision, not the spread of individual observations."
+    },
+    {
+      "id": "sepal_width~petal_length",
+      "design": "correlation",
+      "outcome": "sepal_width",
+      "correlated_with": "petal_length",
+      "test": {
+        "method": "pearson-r",
+        "statistic": -0.3686181488561518,
+        "pvalue": 0.1322642239599805,
+        "df": 16,
+        "n": 18
+      },
+      "effect_size": {
+        "name": "pearson-r",
+        "value": -0.3686181488561518,
+        "ci": [
+          -0.7128150466120372,
+          0.11867561654934486
+        ],
+        "ci_method": "fisher-z"
+      },
+      "interpretation": "pearson-r r = -0.3686, p=0.1323 (moderate association). Correlation is not causation and the CI describes the estimate's precision, not the spread of individual observations."
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-a",
+      "type": "box",
+      "panel": "a",
+      "path": "figures/fig_a_sepal-length.svg",
+      "caption": "Box plot of sepal_length by species. Boxes show the median and interquartile range; whiskers extend to 1.5xIQR and points beyond are outliers. setosa n=5; versicolor n=6; virginica n=6. Significance: setosa vs versicolor **; setosa vs virginica *",
+      "status": "ok",
+      "data_mapping": [
+        {
+          "group": "setosa",
+          "n": 5,
+          "median": 5.0,
+          "q1": 4.9,
+          "q3": 5.1,
+          "whisker_lo": 4.7,
+          "whisker_hi": 5.1,
+          "outliers": [
+            5.4
+          ]
+        },
+        {
+          "group": "versicolor",
+          "n": 6,
+          "median": 6.45,
+          "q1": 5.875,
+          "q3": 6.800000000000001,
+          "whisker_lo": 5.5,
+          "whisker_hi": 7.0,
+          "outliers": []
+        },
+        {
+          "group": "virginica",
+          "n": 6,
+          "median": 6.4,
+          "q1": 6.3,
+          "q3": 6.949999999999999,
+          "whisker_lo": 5.8,
+          "whisker_hi": 7.1,
+          "outliers": [
+            9.9
+          ]
+        }
+      ],
+      "spec": {
+        "type": "box",
+        "factor": "species",
+        "outcome": "sepal_length"
+      }
+    },
+    {
+      "id": "fig-b",
+      "type": "box",
+      "panel": "b",
+      "path": "figures/fig_b_sepal-width.svg",
+      "caption": "Box plot of sepal_width by species. Boxes show the median and interquartile range; whiskers extend to 1.5xIQR and points beyond are outliers. setosa n=6; versicolor n=6; virginica n=6. Significance: setosa vs versicolor *; setosa vs virginica *",
+      "status": "ok",
+      "data_mapping": [
+        {
+          "group": "setosa",
+          "n": 6,
+          "median": 3.45,
+          "q1": 3.2500000000000004,
+          "q3": 3.575,
+          "whisker_lo": 3.0,
+          "whisker_hi": 3.9,
+          "outliers": []
+        },
+        {
+          "group": "versicolor",
+          "n": 6,
+          "median": 2.95,
+          "q1": 2.8,
+          "q3": 3.1750000000000003,
+          "whisker_lo": 2.3,
+          "whisker_hi": 3.2,
+          "outliers": []
+        },
+        {
+          "group": "virginica",
+          "n": 6,
+          "median": 3.0,
+          "q1": 2.925,
+          "q3": 3.0,
+          "whisker_lo": 2.9,
+          "whisker_hi": 3.0,
+          "outliers": [
+            3.3,
+            2.7
+          ]
+        }
+      ],
+      "spec": {
+        "type": "box",
+        "factor": "species",
+        "outcome": "sepal_width"
+      }
+    },
+    {
+      "id": "fig-c",
+      "type": "box",
+      "panel": "c",
+      "path": "figures/fig_c_petal-length.svg",
+      "caption": "Box plot of petal_length by species. Boxes show the median and interquartile range; whiskers extend to 1.5xIQR and points beyond are outliers. setosa n=6; versicolor n=6; virginica n=6. Significance: setosa vs versicolor ***; setosa vs virginica ***",
+      "status": "ok",
+      "data_mapping": [
+        {
+          "group": "setosa",
+          "n": 6,
+          "median": 1.4,
+          "q1": 1.4,
+          "q3": 1.475,
+          "whisker_lo": 1.3,
+          "whisker_hi": 1.5,
+          "outliers": [
+            1.7
+          ]
+        },
+        {
+          "group": "versicolor",
+          "n": 6,
+          "median": 4.55,
+          "q1": 4.5,
+          "q3": 4.675000000000001,
+          "whisker_lo": 4.5,
+          "whisker_hi": 4.9,
+          "outliers": [
+            4.0
+          ]
+        },
+        {
+          "group": "virginica",
+          "n": 6,
+          "median": 5.85,
+          "q1": 5.6499999999999995,
+          "q3": 5.975,
+          "whisker_lo": 5.6,
+          "whisker_hi": 6.0,
+          "outliers": [
+            5.1,
+            6.6
+          ]
+        }
+      ],
+      "spec": {
+        "type": "box",
+        "factor": "species",
+        "outcome": "petal_length"
+      }
+    },
+    {
+      "id": "fig-d",
+      "type": "scatter",
+      "panel": "d",
+      "path": "figures/fig_d_scatter.svg",
+      "caption": "Scatter plot of sepal_width against sepal_length (n=18 complete pairs). Points are encoded by position; series are distinguished by colour and shape. This shows the relationship, not a smoothed summary.",
+      "status": "ok",
+      "data_mapping": [
+        {
+          "x": 5.1,
+          "y": 3.5,
+          "series": "setosa"
+        },
+        {
+          "x": 4.9,
+          "y": 3.0,
+          "series": "setosa"
+        },
+        {
+          "x": 4.7,
+          "y": 3.2,
+          "series": "setosa"
+        },
+        {
+          "x": 5.0,
+          "y": 3.6,
+          "series": "setosa"
+        },
+        {
+          "x": 5.4,
+          "y": 3.9,
+          "series": "setosa"
+        },
+        {
+          "x": 7.0,
+          "y": 3.2,
+          "series": "versicolor"
+        },
+        {
+          "x": 6.4,
+          "y": 3.2,
+          "series": "versicolor"
+        },
+        {
+          "x": 6.9,
+          "y": 3.1,
+          "series": "versicolor"
+        },
+        {
+          "x": 5.5,
+          "y": 2.3,
+          "series": "versicolor"
+        },
+        {
+          "x": 6.5,
+          "y": 2.8,
+          "series": "versicolor"
+        },
+        {
+          "x": 5.7,
+          "y": 2.8,
+          "series": "versicolor"
+        },
+        {
+          "x": 6.3,
+          "y": 3.3,
+          "series": "virginica"
+        },
+        {
+          "x": 5.8,
+          "y": 2.7,
+          "series": "virginica"
+        },
+        {
+          "x": 7.1,
+          "y": 3.0,
+          "series": "virginica"
+        },
+        {
+          "x": 6.3,
+          "y": 2.9,
+          "series": "virginica"
+        },
+        {
+          "x": 6.5,
+          "y": 3.0,
+          "series": "virginica"
+        },
+        {
+          "x": 9.9,
+          "y": 3.0,
+          "series": "virginica"
+        },
+        {
+          "x": 5.1,
+          "y": 3.5,
+          "series": "setosa"
+        }
+      ],
+      "spec": {
+        "type": "scatter",
+        "x": "sepal_length",
+        "y": "sepal_width",
+        "color": "species"
+      }
+    },
+    {
+      "id": "fig-e",
+      "type": "heatmap",
+      "panel": "e",
+      "path": "figures/fig_e_heatmap.svg",
+      "caption": "Pearson correlation matrix of 3 numeric fields (sepal_length, sepal_width, petal_length). Cells show the pairwise Pearson r on a blue-white-red diverging scale from -1 to +1; values are rounded to two decimals.",
+      "status": "ok",
+      "data_mapping": [
+        {
+          "row": "sepal_length",
+          "col": "sepal_length",
+          "value": 1.0
+        },
+        {
+          "row": "sepal_length",
+          "col": "sepal_width",
+          "value": -0.2263463122871048
+        },
+        {
+          "row": "sepal_length",
+          "col": "petal_length",
+          "value": 0.7800835444987001
+        },
+        {
+          "row": "sepal_width",
+          "col": "sepal_length",
+          "value": -0.2263463122871048
+        },
+        {
+          "row": "sepal_width",
+          "col": "sepal_width",
+          "value": 1.0
+        },
+        {
+          "row": "sepal_width",
+          "col": "petal_length",
+          "value": -0.5481473493624338
+        },
+        {
+          "row": "petal_length",
+          "col": "sepal_length",
+          "value": 0.7800835444987001
+        },
+        {
+          "row": "petal_length",
+          "col": "sepal_width",
+          "value": -0.5481473493624338
+        },
+        {
+          "row": "petal_length",
+          "col": "petal_length",
+          "value": 1.0
+        }
+      ],
+      "spec": {
+        "type": "heatmap",
+        "cols": [
+          "sepal_length",
+          "sepal_width",
+          "petal_length"
+        ]
+      }
+    },
+    {
+      "id": "fig-f",
+      "type": "hist",
+      "panel": "f",
+      "path": "figures/fig_f_hist.svg",
+      "caption": "Histogram of sepal_length (n=18). Bar height is the count in each bin; the bin width is chosen by the square-root rule. The y-axis starts at zero so areas are not distorted.",
+      "status": "ok",
+      "data_mapping": [
+        {
+          "bin_start": 4.7,
+          "bin_end": 5.566666666666666,
+          "count": 7
+        },
+        {
+          "bin_start": 5.566666666666666,
+          "bin_end": 6.433333333333334,
+          "count": 5
+        },
+        {
+          "bin_start": 6.433333333333334,
+          "bin_end": 7.300000000000001,
+          "count": 5
+        },
+        {
+          "bin_start": 7.300000000000001,
+          "bin_end": 8.166666666666668,
+          "count": 0
+        },
+        {
+          "bin_start": 8.166666666666668,
+          "bin_end": 9.033333333333335,
+          "count": 0
+        },
+        {
+          "bin_start": 9.033333333333335,
+          "bin_end": 9.9,
+          "count": 1
+        }
+      ],
+      "spec": {
+        "type": "hist",
+        "col": "sepal_length"
+      }
+    }
+  ],
+  "traceability": [
+    {
+      "anchor": "t1",
+      "label": "rows_in",
+      "value": 19,
+      "source": "case.rows",
+      "formula": "len(rows)"
+    },
+    {
+      "anchor": "t2",
+      "label": "duplicates_removed",
+      "value": 1,
+      "source": "case.rows",
+      "formula": "len(rows) - len(dedup)"
+    },
+    {
+      "anchor": "t3",
+      "label": "rows_out",
+      "value": 18,
+      "source": "cleaned_rows",
+      "formula": "len(cleaned)"
+    },
+    {
+      "anchor": "t4",
+      "label": "missing_total",
+      "value": 1,
+      "source": "case.rows",
+      "formula": "count of empty cells"
+    },
+    {
+      "anchor": "t5",
+      "label": "outlier_total",
+      "value": 2,
+      "source": "case.rows",
+      "formula": "count outside fences"
+    },
+    {
+      "anchor": "t6",
+      "label": "sepal_length~species.statistic",
+      "value": 10.185094185094187,
+      "source": "sepal_length",
+      "formula": "kruskal-wallis"
+    },
+    {
+      "anchor": "t7",
+      "label": "sepal_length~species.pvalue",
+      "value": 0.006142354799292926,
+      "source": "sepal_length",
+      "formula": "kruskal-wallis"
+    },
+    {
+      "anchor": "t8",
+      "label": "sepal_width~species.statistic",
+      "value": 7.243710691823888,
+      "source": "sepal_width",
+      "formula": "kruskal-wallis"
+    },
+    {
+      "anchor": "t9",
+      "label": "sepal_width~species.pvalue",
+      "value": 0.026733031431917964,
+      "source": "sepal_width",
+      "formula": "kruskal-wallis"
+    },
+    {
+      "anchor": "t10",
+      "label": "petal_length~species.statistic",
+      "value": 15.236514522821567,
+      "source": "petal_length",
+      "formula": "kruskal-wallis"
+    },
+    {
+      "anchor": "t11",
+      "label": "petal_length~species.pvalue",
+      "value": 0.0004913974626461481,
+      "source": "petal_length",
+      "formula": "kruskal-wallis"
+    },
+    {
+      "anchor": "t12",
+      "label": "sepal_length~sepal_width.statistic",
+      "value": -0.40901059954780955,
+      "source": "sepal_length",
+      "formula": "pearson-r"
+    },
+    {
+      "anchor": "t13",
+      "label": "sepal_length~sepal_width.pvalue",
+      "value": 0.10306435207994635,
+      "source": "sepal_length",
+      "formula": "pearson-r"
+    },
+    {
+      "anchor": "t14",
+      "label": "sepal_length~sepal_width.effect",
+      "value": -0.40901059954780955,
+      "source": "sepal_length",
+      "formula": "pearson-r"
+    },
+    {
+      "anchor": "t15",
+      "label": "sepal_length~petal_length.statistic",
+      "value": 0.5126162581870305,
+      "source": "sepal_length",
+      "formula": "pearson-r"
+    },
+    {
+      "anchor": "t16",
+      "label": "sepal_length~petal_length.pvalue",
+      "value": 0.03537489024023488,
+      "source": "sepal_length",
+      "formula": "pearson-r"
+    },
+    {
+      "anchor": "t17",
+      "label": "sepal_length~petal_length.effect",
+      "value": 0.5126162581870305,
+      "source": "sepal_length",
+      "formula": "pearson-r"
+    },
+    {
+      "anchor": "t18",
+      "label": "sepal_width~petal_length.statistic",
+      "value": -0.3686181488561518,
+      "source": "sepal_width",
+      "formula": "pearson-r"
+    },
+    {
+      "anchor": "t19",
+      "label": "sepal_width~petal_length.pvalue",
+      "value": 0.1322642239599805,
+      "source": "sepal_width",
+      "formula": "pearson-r"
+    },
+    {
+      "anchor": "t20",
+      "label": "sepal_width~petal_length.effect",
+      "value": -0.3686181488561518,
+      "source": "sepal_width",
+      "formula": "pearson-r"
+    }
+  ],
+  "data_quality": {
+    "missing": {
+      "species": 0,
+      "sepal_length": 1,
+      "sepal_width": 0,
+      "petal_length": 0
+    },
+    "missing_total": 1,
+    "outliers": {
+      "sepal_length": [
+        {
+          "value": 9.9,
+          "method": "tukey_1.5iqr",
+          "reason": "outside Tukey fences",
+          "kept": true
+        }
+      ],
+      "sepal_width": [
+        {
+          "value": 2.3,
+          "method": "tukey_1.5iqr",
+          "reason": "outside Tukey fences",
+          "kept": true
+        }
+      ],
+      "petal_length": []
+    },
+    "outlier_total": 2,
+    "duplicates": {
+      "keys": [
+        "species",
+        "sepal_length",
+        "sepal_width",
+        "petal_length"
+      ],
+      "groups": 1,
+      "removed": 1
+    }
+  },
+  "cleaned_table": [
+    {
+      "species": "setosa",
+      "sepal_length": 5.1,
+      "sepal_width": 3.5,
+      "petal_length": 1.4
+    },
+    {
+      "species": "setosa",
+      "sepal_length": 4.9,
+      "sepal_width": 3.0,
+      "petal_length": 1.4
+    },
+    {
+      "species": "setosa",
+      "sepal_length": 4.7,
+      "sepal_width": 3.2,
+      "petal_length": 1.3
+    },
+    {
+      "species": "setosa",
+      "sepal_length": 5.0,
+      "sepal_width": 3.6,
+      "petal_length": 1.5
+    },
+    {
+      "species": "setosa",
+      "sepal_length": 5.4,
+      "sepal_width": 3.9,
+      "petal_length": 1.7
+    },
+    {
+      "species": "setosa",
+      "sepal_length": null,
+      "sepal_width": 3.4,
+      "petal_length": 1.4
+    },
+    {
+      "species": "versicolor",
+      "sepal_length": 7.0,
+      "sepal_width": 3.2,
+      "petal_length": 4.7
+    },
+    {
+      "species": "versicolor",
+      "sepal_length": 6.4,
+      "sepal_width": 3.2,
+      "petal_length": 4.5
+    },
+    {
+      "species": "versicolor",
+      "sepal_length": 6.9,
+      "sepal_width": 3.1,
+      "petal_length": 4.9
+    },
+    {
+      "species": "versicolor",
+      "sepal_length": 5.5,
+      "sepal_width": 2.3,
+      "petal_length": 4.0
+    },
+    {
+      "species": "versicolor",
+      "sepal_length": 6.5,
+      "sepal_width": 2.8,
+      "petal_length": 4.6
+    },
+    {
+      "species": "versicolor",
+      "sepal_length": 5.7,
+      "sepal_width": 2.8,
+      "petal_length": 4.5
+    },
+    {
+      "species": "virginica",
+      "sepal_length": 6.3,
+      "sepal_width": 3.3,
+      "petal_length": 6.0
+    },
+    {
+      "species": "virginica",
+      "sepal_length": 5.8,
+      "sepal_width": 2.7,
+      "petal_length": 5.1
+    },
+    {
+      "species": "virginica",
+      "sepal_length": 7.1,
+      "sepal_width": 3.0,
+      "petal_length": 5.9
+    },
+    {
+      "species": "virginica",
+      "sepal_length": 6.3,
+      "sepal_width": 2.9,
+      "petal_length": 5.6
+    },
+    {
+      "species": "virginica",
+      "sepal_length": 6.5,
+      "sepal_width": 3.0,
+      "petal_length": 5.8
+    },
+    {
+      "species": "virginica",
+      "sepal_length": 9.9,
+      "sepal_width": 3.0,
+      "petal_length": 6.6
+    }
+  ],
+  "status": "partial",
+  "sources": [
+    {
+      "path": "D:\\DeepSeek Harness\\dhs\\multi-analysis\\examples\\case-mini.json",
+      "sha256": "e4140a545ed3d11adb945a037a3b05042a94039f4c828846bc22ad36f399195e",
+      "db_path": null,
+      "records_source": {
+        "key": "records",
+        "kind": "list_of_records"
+      }
+    }
+  ],
+  "uncertainty": [
+    "1 duplicate records (identical across all fields) were removed so the sample size is not inflated.",
+    "Missing values were counted per field and excluded analysis-wise (listwise per test), never replaced by 0 or imputed."
+  ],
+  "limits": [
+    "1 duplicate records (identical across all fields) were removed so the sample size is not inflated.",
+    "Missing values were counted per field and excluded analysis-wise (listwise per test), never replaced by 0 or imputed."
+  ],
+  "change_records": {
+    "n_changes": 1,
+    "log": "change_log.jsonl"
+  },
+  "consistency": {
+    "all_passed": true,
+    "checks": [
+      {
+        "figure": "fig-a",
+        "group": "setosa",
+        "pass": true,
+        "detail": "recomputed q1/q2/q3/n match plotted values"
+      },
+      {
+        "figure": "fig-a",
+        "group": "versicolor",
+        "pass": true,
+        "detail": "recomputed q1/q2/q3/n match plotted values"
+      },
+      {
+        "figure": "fig-a",
+        "group": "virginica",
+        "pass": true,
+        "detail": "recomputed q1/q2/q3/n match plotted values"
+      },
+      {
+        "figure": "fig-b",
+        "group": "setosa",
+        "pass": true,
+        "detail": "recomputed q1/q2/q3/n match plotted values"
+      },
+      {
+        "figure": "fig-b",
+        "group": "versicolor",
+        "pass": true,
+        "detail": "recomputed q1/q2/q3/n match plotted values"
+      },
+      {
+        "figure": "fig-b",
+        "group": "virginica",
+        "pass": true,
+        "detail": "recomputed q1/q2/q3/n match plotted values"
+      },
+      {
+        "figure": "fig-c",
+        "group": "setosa",
+        "pass": true,
+        "detail": "recomputed q1/q2/q3/n match plotted values"
+      },
+      {
+        "figure": "fig-c",
+        "group": "versicolor",
+        "pass": true,
+        "detail": "recomputed q1/q2/q3/n match plotted values"
+      },
+      {
+        "figure": "fig-c",
+        "group": "virginica",
+        "pass": true,
+        "detail": "recomputed q1/q2/q3/n match plotted values"
+      },
+      {
+        "figure": "fig-d",
+        "pass": true,
+        "detail": "18 plotted points, all present in source"
+      },
+      {
+        "figure": "fig-e",
+        "pass": true,
+        "detail": "matrix symmetric with unit diagonal"
+      },
+      {
+        "figure": "fig-f",
+        "pass": true,
+        "detail": "bin counts sum to 18, source n=18"
+      }
+    ]
+  },
+  "report_self_check": {
+    "all_passed": true,
+    "checks": [
+      {
+        "label": "rows_in",
+        "reported": 19,
+        "recomputed": 19,
+        "pass": true
+      },
+      {
+        "label": "duplicates_removed",
+        "reported": 1,
+        "recomputed": 1,
+        "pass": true
+      },
+      {
+        "label": "rows_out",
+        "reported": 18,
+        "recomputed": 18,
+        "pass": true
+      },
+      {
+        "label": "missing_total",
+        "reported": 1,
+        "recomputed": 1,
+        "pass": true
+      }
+    ]
+  },
+  "align": {
+    "field_map": {
+      "species": {
+        "canonical": "species",
+        "kind": "categorical",
+        "unit": null,
+        "role": "factor",
+        "source": "primary"
+      },
+      "sepal_length": {
+        "canonical": "sepal_length",
+        "kind": "numeric",
+        "unit": "cm",
+        "role": "number",
+        "source": "primary"
+      },
+      "sepal_width": {
+        "canonical": "sepal_width",
+        "kind": "numeric",
+        "unit": "cm",
+        "role": "number",
+        "source": "primary"
+      },
+      "petal_length": {
+        "canonical": "petal_length",
+        "kind": "numeric",
+        "unit": "cm",
+        "role": "number",
+        "source": "primary"
+      }
+    },
+    "units": {
+      "species": null,
+      "sepal_length": "cm",
+      "sepal_width": "cm",
+      "petal_length": "cm"
+    },
+    "kinds": {
+      "species": "categorical",
+      "sepal_length": "numeric",
+      "sepal_width": "numeric",
+      "petal_length": "numeric"
+    },
+    "roles": {
+      "species": "factor",
+      "sepal_length": "number",
+      "sepal_width": "number",
+      "petal_length": "number"
+    },
+    "notes": [],
+    "multi_table": null,
+    "input_sha256": "e4140a545ed3d11adb945a037a3b05042a94039f4c828846bc22ad36f399195e"
+  },
+  "provenance": {
+    "n_steps": 6,
+    "n_failed": 0,
+    "steps": [
+      {
+        "step": "import",
+        "status": "success"
+      },
+      {
+        "step": "align",
+        "status": "success"
+      },
+      {
+        "step": "clean",
+        "status": "success"
+      },
+      {
+        "step": "analyze",
+        "status": "success"
+      },
+      {
+        "step": "visualize",
+        "status": "success"
+      },
+      {
+        "step": "report",
+        "status": "success"
+      }
+    ]
+  },
+  "contract_fields_filled": {
+    "analyses": "analyses",
+    "figures": "figures",
+    "traceability": "traceability",
+    "data_quality": "data_quality",
+    "cleaned_table": "cleaned_table",
+    "status": "status"
+  }
+}

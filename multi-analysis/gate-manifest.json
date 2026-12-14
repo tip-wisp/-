@@ -1,0 +1,5 @@
+{
+  "entry": "scripts/run_pipeline.py",
+  "example": "examples/case-mini.json",
+  "dry_run_arg": "--dry-run"
+}

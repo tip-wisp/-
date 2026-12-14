@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="89mm" height="66.1143mm" viewBox="0 0 700 520">
+<text x="350" y="28" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold">Distribution of sepal_length</text>
+  <line x1="78" y1="56" x2="676" y2="56" stroke="#000000" stroke-width="1"/>
+  <line x1="78" y1="446" x2="676" y2="446" stroke="#000000" stroke-width="1"/>
+  <line x1="78" y1="56" x2="78" y2="446" stroke="#000000" stroke-width="1"/>
+  <line x1="676" y1="56" x2="676" y2="446" stroke="#000000" stroke-width="1"/>
+  <line x1="206.1" y1="446" x2="206.1" y2="451" stroke="#000000" stroke-width="1"/>
+  <text x="206.1" y="466" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000" font-weight="normal">6</text>
+  <line x1="403.3" y1="446" x2="403.3" y2="451" stroke="#000000" stroke-width="1"/>
+  <text x="403.3" y="466" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000" font-weight="normal">8</text>
+  <line x1="600.4" y1="446" x2="600.4" y2="451" stroke="#000000" stroke-width="1"/>
+  <text x="600.4" y="466" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000" font-weight="normal">10</text>
+  <line x1="73" y1="446" x2="78" y2="446" stroke="#000000" stroke-width="1"/>
+  <text x="70" y="450" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#000000" font-weight="normal">0</text>
+  <line x1="73" y1="344.7" x2="78" y2="344.7" stroke="#000000" stroke-width="1"/>
+  <text x="70" y="348.7" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#000000" font-weight="normal">2</text>
+  <line x1="73" y1="243.4" x2="78" y2="243.4" stroke="#000000" stroke-width="1"/>
+  <text x="70" y="247.4" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#000000" font-weight="normal">4</text>
+  <line x1="73" y1="142.1" x2="78" y2="142.1" stroke="#000000" stroke-width="1"/>
+  <text x="70" y="146.1" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#000000" font-weight="normal">6</text>
+  <text x="377" y="496" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#000000" font-weight="normal">sepal_length (cm)</text>
+  <text x="16" y="251" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#000000" transform="rotate(-90 16 251)">count</text>
+  <rect x="78" y="91.45" width="85.43" height="354.5" fill="#0072B2" stroke="none" stroke-width="1" rx="0"/>
+  <rect x="163.4" y="192.8" width="85.43" height="253.2" fill="#0072B2" stroke="none" stroke-width="1" rx="0"/>
+  <rect x="248.9" y="192.8" width="85.43" height="253.2" fill="#0072B2" stroke="none" stroke-width="1" rx="0"/>
+  <rect x="334.3" y="446" width="85.43" height="0" fill="#0072B2" stroke="none" stroke-width="1" rx="0"/>
+  <rect x="419.7" y="446" width="85.43" height="0" fill="#0072B2" stroke="none" stroke-width="1" rx="0"/>
+  <rect x="505.1" y="395.4" width="85.43" height="50.65" fill="#0072B2" stroke="none" stroke-width="1" rx="0"/>
+</svg>

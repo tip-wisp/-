@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="89mm" height="66.1143mm" viewBox="0 0 700 520">
+<text x="350" y="28" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold">sepal_length by species</text>
+  <line x1="78" y1="56" x2="676" y2="56" stroke="#000000" stroke-width="1"/>
+  <line x1="78" y1="446" x2="676" y2="446" stroke="#000000" stroke-width="1"/>
+  <line x1="78" y1="56" x2="78" y2="446" stroke="#000000" stroke-width="1"/>
+  <line x1="676" y1="56" x2="676" y2="446" stroke="#000000" stroke-width="1"/>
+  <line x1="73" y1="335.1" x2="78" y2="335.1" stroke="#000000" stroke-width="1"/>
+  <line x1="78" y1="335.1" x2="676" y2="335.1" stroke="#e0e0e0" stroke-width="0.7"/>
+  <text x="70" y="339.1" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#000000" font-weight="normal">6</text>
+  <line x1="73" y1="205.7" x2="78" y2="205.7" stroke="#000000" stroke-width="1"/>
+  <line x1="78" y1="205.7" x2="676" y2="205.7" stroke="#e0e0e0" stroke-width="0.7"/>
+  <text x="70" y="209.7" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#000000" font-weight="normal">8</text>
+  <line x1="73" y1="76.43" x2="78" y2="76.43" stroke="#000000" stroke-width="1"/>
+  <line x1="78" y1="76.43" x2="676" y2="76.43" stroke="#e0e0e0" stroke-width="0.7"/>
+  <text x="70" y="80.43" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#000000" font-weight="normal">10</text>
+  <text x="177.7" y="466" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000" font-weight="normal">setosa</text>
+  <text x="377" y="466" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000" font-weight="normal">versicolor</text>
+  <text x="576.3" y="466" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000" font-weight="normal">virginica</text>
+  <text x="377" y="496" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#000000" font-weight="normal">species</text>
+  <text x="16" y="251" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#000000" transform="rotate(-90 16 251)">sepal_length (cm)</text>
+  <rect x="137.8" y="393.2" width="79.73" height="12.93" fill="#ffffff" stroke="#000000" stroke-width="1.2" rx="0"/>
+  <line x1="137.8" y1="399.7" x2="217.5" y2="399.7" stroke="#000000" stroke-width="2"/>
+  <line x1="177.7" y1="393.2" x2="177.7" y2="393.2" stroke="#000000" stroke-width="1.2"/>
+  <line x1="177.7" y1="406.2" x2="177.7" y2="419.1" stroke="#000000" stroke-width="1.2"/>
+  <line x1="157.7" y1="393.2" x2="197.6" y2="393.2" stroke="#000000" stroke-width="1.2"/>
+  <line x1="157.7" y1="419.1" x2="197.6" y2="419.1" stroke="#000000" stroke-width="1.2"/>
+  <circle cx="177.7" cy="373.8" r="3.2" fill="none" stroke="#000000" stroke-width="1"/>
+  <rect x="337.1" y="283.3" width="79.73" height="59.81" fill="#ffffff" stroke="#000000" stroke-width="1.2" rx="0"/>
+  <line x1="337.1" y1="306" x2="416.9" y2="306" stroke="#000000" stroke-width="2"/>
+  <line x1="377" y1="283.3" x2="377" y2="270.4" stroke="#000000" stroke-width="1.2"/>
+  <line x1="377" y1="343.1" x2="377" y2="367.4" stroke="#000000" stroke-width="1.2"/>
+  <line x1="357.1" y1="270.4" x2="396.9" y2="270.4" stroke="#000000" stroke-width="1.2"/>
+  <line x1="357.1" y1="367.4" x2="396.9" y2="367.4" stroke="#000000" stroke-width="1.2"/>
+  <rect x="536.5" y="273.6" width="79.73" height="42.03" fill="#ffffff" stroke="#000000" stroke-width="1.2" rx="0"/>
+  <line x1="536.5" y1="309.2" x2="616.2" y2="309.2" stroke="#000000" stroke-width="2"/>
+  <line x1="576.3" y1="273.6" x2="576.3" y2="263.9" stroke="#000000" stroke-width="1.2"/>
+  <line x1="576.3" y1="315.7" x2="576.3" y2="348" stroke="#000000" stroke-width="1.2"/>
+  <line x1="556.4" y1="263.9" x2="596.3" y2="263.9" stroke="#000000" stroke-width="1.2"/>
+  <line x1="556.4" y1="348" x2="596.3" y2="348" stroke="#000000" stroke-width="1.2"/>
+  <circle cx="576.3" cy="82.9" r="3.2" fill="none" stroke="#000000" stroke-width="1"/>
+  <line x1="177.7" y1="38" x2="177.7" y2="45" stroke="#000000" stroke-width="1"/>
+  <line x1="377" y1="38" x2="377" y2="45" stroke="#000000" stroke-width="1"/>
+  <line x1="177.7" y1="38" x2="377" y2="38" stroke="#000000" stroke-width="1"/>
+  <text x="277.3" y="33" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#000000" font-weight="normal">**</text>
+  <line x1="177.7" y1="38" x2="177.7" y2="45" stroke="#000000" stroke-width="1"/>
+  <line x1="576.3" y1="38" x2="576.3" y2="45" stroke="#000000" stroke-width="1"/>
+  <line x1="177.7" y1="38" x2="576.3" y2="38" stroke="#000000" stroke-width="1"/>
+  <text x="377" y="33" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#000000" font-weight="normal">*</text>
+</svg>
