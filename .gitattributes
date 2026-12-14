@@ -1,0 +1,13 @@
+# Keep the repository content LF so a clone on any OS matches the graded package.
+* text=auto eol=lf
+
+# Markdown and JSON are documentation here; never treat them as binary.
+*.md   text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.py   text eol=lf
+*.csv  text eol=lf
+*.txt  text eol=lf
+
+# A committed bundle is never expected, but keep it binary if it appears.
+*.zip binary

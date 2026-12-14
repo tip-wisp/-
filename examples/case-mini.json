@@ -1,0 +1,41 @@
+{
+  "case_id": "example-mini",
+  "task": "Clean the transcribed aggregate table and report every change.",
+  "data_dictionary": {
+    "sample_id": {"type": "string", "primary_key": true, "description": "sampling identifier"},
+    "site": {"type": "string", "description": "site name as printed"},
+    "collection_date": {"type": "date", "description": "sampling date"},
+    "pH": {"type": "number", "unit": "pH", "min": 0, "max": 14,
+           "sentinels": ["-999"], "description": "acidity"},
+    "NO3_mgL": {"type": "number", "unit": "mg/L", "min": 0, "max": 500,
+                "description": "nitrate as N"},
+    "Hg_ugL": {"type": "number", "unit": "ug/L", "min": 0, "max": 100,
+               "description": "dissolved mercury"}
+  },
+  "cleaning_workorder": [
+    "Repair characters damaged by a mis-declared export encoding.",
+    "Normalise dates to ISO 8601.",
+    "Convert every value to the unit declared in the dictionary.",
+    "Treat -999 and empty cells as missing; do not impute.",
+    "Merge records sharing the sampling key, keeping the most complete."
+  ],
+  "records": [
+    {"sample_id": "S-01", "site": "Zurich", "collection_date": "2021-03-05",
+     "pH": "7.2", "NO3_mgL": "12.5", "Hg_ugL": "0.8"},
+    {"sample_id": "s-01 ", "site": "Zurich", "collection_date": "05/03/2021",
+     "pH": "7.2", "NO3_mgL": "12.5", "Hg_ugL": "0.8"},
+    {"sample_id": "S-02", "site": "ZÃ¼rich", "collection_date": "2021/3/7",
+     "pH": "-999", "NO3_mgL": "0,45", "Hg_ugL": "1.2"},
+    {"sample_id": "S-03", "site": "Bern", "collection_date": "2021-03-08",
+     "pH": "", "NO3_mgL": "n.d.", "Hg_ugL": "0.002 mg/L"},
+    {"sample_id": "S-04", "site": "Bern", "collection_date": "2021-03-09",
+     "pH": "6.9", "NO3_mgL": "0", "Hg_ugL": "n.d."}
+  ],
+  "output_contract": {
+    "cleaned_table": "records after cleaning",
+    "issues": "every problem found, with the record it belongs to",
+    "quality_report": "field-level summary",
+    "summary": "one paragraph",
+    "status": "success | partial | failed"
+  }
+}

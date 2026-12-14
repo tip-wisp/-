@@ -1,0 +1,637 @@
+{
+  "case_id": "example-mini",
+  "cleaned_table": [
+    {
+      "sample_id": "S-01",
+      "site": "Zurich",
+      "collection_date": "2021-03-05",
+      "pH": 7.2,
+      "NO3_mgL": 12.5,
+      "Hg_ugL": 0.8
+    },
+    {
+      "sample_id": "S-02",
+      "site": "Zürich",
+      "collection_date": "2021-03-07",
+      "pH": null,
+      "NO3_mgL": 0.45,
+      "Hg_ugL": 1.2
+    },
+    {
+      "sample_id": "S-03",
+      "site": "Bern",
+      "collection_date": "2021-03-08",
+      "pH": null,
+      "NO3_mgL": null,
+      "Hg_ugL": 2
+    },
+    {
+      "sample_id": "S-04",
+      "site": "Bern",
+      "collection_date": "2021-03-09",
+      "pH": 6.9,
+      "NO3_mgL": 0,
+      "Hg_ugL": null
+    }
+  ],
+  "issues": [
+    {
+      "type": "whitespace_anomaly",
+      "column": "sample_id",
+      "row_index": 1,
+      "raw_value": "s-01 ",
+      "action": "normalized",
+      "severity": "info",
+      "rule_source": "whitespace"
+    },
+    {
+      "type": "encoding_mojibake",
+      "column": "site",
+      "row_index": 2,
+      "raw_value": "ZÃ¼rich",
+      "action": "decoded_utf8_from_latin1",
+      "severity": "warning",
+      "rule_source": "encoding"
+    },
+    {
+      "type": "date_normalized",
+      "column": "collection_date",
+      "row_index": 1,
+      "raw_value": "05/03/2021",
+      "action": "normalized_to_iso8601",
+      "severity": "info",
+      "rule_source": "date_parser",
+      "detail": "dmy_slash"
+    },
+    {
+      "type": "date_normalized",
+      "column": "collection_date",
+      "row_index": 2,
+      "raw_value": "2021/3/7",
+      "action": "normalized_to_iso8601",
+      "severity": "info",
+      "rule_source": "date_parser",
+      "detail": "ymd_slash"
+    },
+    {
+      "type": "missing_invalid_sentinel",
+      "column": "pH",
+      "row_index": 2,
+      "raw_value": "-999",
+      "action": "retained_as_missing",
+      "severity": "warning",
+      "rule_source": "dictionary",
+      "detail": "numeric missing sentinel -999"
+    },
+    {
+      "type": "missing_entry_missing",
+      "column": "pH",
+      "row_index": 3,
+      "raw_value": "",
+      "action": "retained_as_missing",
+      "severity": "warning",
+      "rule_source": "dictionary",
+      "detail": "empty/placeholder cell"
+    },
+    {
+      "type": "unit_absent",
+      "column": "pH",
+      "row_index": null,
+      "raw_value": null,
+      "action": "assumed_declared_unit",
+      "severity": "info",
+      "rule_source": "dictionary",
+      "detail": "3 cells carry no unit token; declared unit 'pH' applied to all"
+    },
+    {
+      "type": "number_format_repaired",
+      "column": "NO3_mgL",
+      "row_index": 2,
+      "raw_value": "0,45",
+      "action": "parse_repaired",
+      "severity": "info",
+      "rule_source": "number_parser",
+      "detail": "decimal_comma"
+    },
+    {
+      "type": "missing_not_detected",
+      "column": "NO3_mgL",
+      "row_index": 3,
+      "raw_value": "n.d.",
+      "action": "retained_as_missing",
+      "severity": "warning",
+      "rule_source": "dictionary",
+      "detail": "reported as not detected"
+    },
+    {
+      "type": "unit_absent",
+      "column": "NO3_mgL",
+      "row_index": null,
+      "raw_value": null,
+      "action": "assumed_declared_unit",
+      "severity": "info",
+      "rule_source": "dictionary",
+      "detail": "4 cells carry no unit token; declared unit 'mg/L' applied to all"
+    },
+    {
+      "type": "unit_converted",
+      "column": "Hg_ugL",
+      "row_index": 3,
+      "raw_value": "0.002 mg/L",
+      "action": "converted",
+      "severity": "info",
+      "rule_source": "dictionary",
+      "detail": "mg/L -> ug/L"
+    },
+    {
+      "type": "missing_not_detected",
+      "column": "Hg_ugL",
+      "row_index": 4,
+      "raw_value": "n.d.",
+      "action": "retained_as_missing",
+      "severity": "warning",
+      "rule_source": "dictionary",
+      "detail": "reported as not detected"
+    },
+    {
+      "type": "unit_absent",
+      "column": "Hg_ugL",
+      "row_index": null,
+      "raw_value": null,
+      "action": "assumed_declared_unit",
+      "severity": "info",
+      "rule_source": "dictionary",
+      "detail": "3 cells carry no unit token; declared unit 'ug/L' applied to all"
+    },
+    {
+      "type": "duplicate_record",
+      "column": "sample_id",
+      "row_index": 0,
+      "raw_value": {
+        "sample_id": "s-01"
+      },
+      "action": "merged_group",
+      "severity": "warning",
+      "rule_source": "dictionary.primary_key",
+      "detail": "2 records share this key; kept row 0"
+    }
+  ],
+  "quality_report": {
+    "totals": {
+      "rows_in": 5,
+      "rows_out": 4,
+      "rows_excluded": 1,
+      "columns_in": 6,
+      "cells": 30,
+      "cells_missing": 4,
+      "cells_invalid": 0,
+      "cells_converted": 1,
+      "cells_flagged_outlier": 0,
+      "issues": 14,
+      "changes": 6,
+      "missing_rate": 0.133333
+    },
+    "issues_by_type": {
+      "date_normalized": 2,
+      "duplicate_record": 1,
+      "encoding_mojibake": 1,
+      "missing_entry_missing": 1,
+      "missing_invalid_sentinel": 1,
+      "missing_not_detected": 2,
+      "number_format_repaired": 1,
+      "unit_absent": 3,
+      "unit_converted": 1,
+      "whitespace_anomaly": 1
+    },
+    "self_check": {
+      "all_passed": true,
+      "checks": [
+        {
+          "check": "present_count:sample_id",
+          "reported": 5,
+          "recomputed": 5,
+          "pass": true
+        },
+        {
+          "check": "missing_count:sample_id",
+          "reported": 0,
+          "recomputed": 0,
+          "pass": true
+        },
+        {
+          "check": "valid_count:sample_id",
+          "reported": 5,
+          "recomputed": 5,
+          "pass": true
+        },
+        {
+          "check": "present_count:site",
+          "reported": 5,
+          "recomputed": 5,
+          "pass": true
+        },
+        {
+          "check": "missing_count:site",
+          "reported": 0,
+          "recomputed": 0,
+          "pass": true
+        },
+        {
+          "check": "valid_count:site",
+          "reported": 5,
+          "recomputed": 5,
+          "pass": true
+        },
+        {
+          "check": "present_count:collection_date",
+          "reported": 5,
+          "recomputed": 5,
+          "pass": true
+        },
+        {
+          "check": "missing_count:collection_date",
+          "reported": 0,
+          "recomputed": 0,
+          "pass": true
+        },
+        {
+          "check": "valid_count:collection_date",
+          "reported": 5,
+          "recomputed": 5,
+          "pass": true
+        },
+        {
+          "check": "present_count:pH",
+          "reported": 3,
+          "recomputed": 3,
+          "pass": true
+        },
+        {
+          "check": "missing_count:pH",
+          "reported": 2,
+          "recomputed": 2,
+          "pass": true
+        },
+        {
+          "check": "valid_count:pH",
+          "reported": 3,
+          "recomputed": 3,
+          "pass": true
+        },
+        {
+          "check": "present_count:NO3_mgL",
+          "reported": 4,
+          "recomputed": 4,
+          "pass": true
+        },
+        {
+          "check": "missing_count:NO3_mgL",
+          "reported": 1,
+          "recomputed": 1,
+          "pass": true
+        },
+        {
+          "check": "valid_count:NO3_mgL",
+          "reported": 4,
+          "recomputed": 4,
+          "pass": true
+        },
+        {
+          "check": "present_count:Hg_ugL",
+          "reported": 4,
+          "recomputed": 4,
+          "pass": true
+        },
+        {
+          "check": "missing_count:Hg_ugL",
+          "reported": 1,
+          "recomputed": 1,
+          "pass": true
+        },
+        {
+          "check": "valid_count:Hg_ugL",
+          "reported": 4,
+          "recomputed": 4,
+          "pass": true
+        },
+        {
+          "check": "row_count",
+          "reported": 4,
+          "recomputed": 4,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "summary": "Cleaned 4 of 5 records (6 columns); 4 cells classified missing, 0 invalid, 1 unit conversions, 0 statistical outliers flagged, 1 duplicate records excluded. Overall missing rate 13.3333%.",
+  "status": "success",
+  "sources": [
+    {
+      "path": "D:\\DeepSeek Harness\\dhs\\submission\\examples\\case-mini.json",
+      "sha256": "cc46f51327cdc6223756410452505289aac14f5d47dc98b8c685b867f4bceb54",
+      "table_path": "$.records",
+      "discovery": [
+        {
+          "what": "case_id",
+          "where": "$.case_id"
+        },
+        {
+          "what": "output_contract",
+          "where": "$.output_contract",
+          "found": true
+        },
+        {
+          "what": "dictionary",
+          "where": "$.data_dictionary",
+          "found": true,
+          "n_fields": 6
+        },
+        {
+          "what": "workorder",
+          "where": "$.cleaning_workorder",
+          "found": true,
+          "n_steps": 5
+        },
+        {
+          "what": "tables",
+          "found": true,
+          "n_tables": 1,
+          "primary": "$.records"
+        }
+      ]
+    }
+  ],
+  "uncertainty": [
+    "Missing and invalid source cells were retained as missing, not imputed; any downstream aggregate over them differs from an imputed table."
+  ],
+  "limits": [],
+  "change_records": {
+    "n_changes": 6,
+    "log": "change_log.jsonl",
+    "basis": "every mutation is recorded with raw value, cleaned value and rule source"
+  },
+  "contract_fields_filled": {
+    "cleaned_table": "cleaned_table",
+    "issues": "issues",
+    "quality_report": "quality_report",
+    "summary": "summary",
+    "status": "status"
+  },
+  "report": {
+    "field_stats": {
+      "sample_id": {
+        "column": "sample_id",
+        "kind": "text",
+        "declared_unit": null,
+        "total": 5,
+        "present": 5,
+        "missing": 0,
+        "missing_by_reason": {},
+        "converted": 0,
+        "outliers_flagged": 0,
+        "invalid_range": 0,
+        "unparseable": 0,
+        "distinct_values": 5,
+        "min": "S-01",
+        "max": "s-01",
+        "median": null
+      },
+      "site": {
+        "column": "site",
+        "kind": "text",
+        "declared_unit": null,
+        "total": 5,
+        "present": 5,
+        "missing": 0,
+        "missing_by_reason": {},
+        "converted": 0,
+        "outliers_flagged": 0,
+        "invalid_range": 0,
+        "unparseable": 0,
+        "distinct_values": 3,
+        "min": "Bern",
+        "max": "Zürich",
+        "median": null
+      },
+      "collection_date": {
+        "column": "collection_date",
+        "kind": "date",
+        "declared_unit": null,
+        "total": 5,
+        "present": 5,
+        "missing": 0,
+        "missing_by_reason": {},
+        "converted": 0,
+        "outliers_flagged": 0,
+        "invalid_range": 0,
+        "unparseable": 0,
+        "distinct_values": 4,
+        "min": "2021-03-05",
+        "max": "2021-03-09",
+        "median": null
+      },
+      "pH": {
+        "column": "pH",
+        "kind": "number",
+        "declared_unit": "pH",
+        "total": 5,
+        "present": 3,
+        "missing": 2,
+        "missing_by_reason": {
+          "invalid_sentinel": 1,
+          "entry_missing": 1
+        },
+        "converted": 0,
+        "outliers_flagged": 0,
+        "invalid_range": 0,
+        "unparseable": 0,
+        "distinct_values": 2,
+        "min": 6.9,
+        "max": 7.2,
+        "median": 7.2,
+        "unit_absent": 3
+      },
+      "NO3_mgL": {
+        "column": "NO3_mgL",
+        "kind": "number",
+        "declared_unit": "mg/L",
+        "total": 5,
+        "present": 4,
+        "missing": 1,
+        "missing_by_reason": {
+          "not_detected": 1
+        },
+        "converted": 0,
+        "outliers_flagged": 0,
+        "invalid_range": 0,
+        "unparseable": 0,
+        "distinct_values": 3,
+        "min": 0,
+        "max": 12.5,
+        "median": 6.475,
+        "unit_absent": 4
+      },
+      "Hg_ugL": {
+        "column": "Hg_ugL",
+        "kind": "number",
+        "declared_unit": "ug/L",
+        "total": 5,
+        "present": 4,
+        "missing": 1,
+        "missing_by_reason": {
+          "not_detected": 1
+        },
+        "converted": 1,
+        "outliers_flagged": 0,
+        "invalid_range": 0,
+        "unparseable": 0,
+        "distinct_values": 3,
+        "min": 0.8,
+        "max": 2,
+        "median": 1,
+        "unit_absent": 3
+      }
+    },
+    "totals": {
+      "rows_in": 5,
+      "rows_out": 4,
+      "rows_excluded": 1,
+      "columns_in": 6,
+      "cells": 30,
+      "cells_missing": 4,
+      "cells_invalid": 0,
+      "cells_converted": 1,
+      "cells_flagged_outlier": 0,
+      "issues": 14,
+      "changes": 6,
+      "missing_rate": 0.133333
+    },
+    "duplicates": {
+      "keys": [
+        "sample_id"
+      ],
+      "groups": 1,
+      "removed": 1,
+      "basis": "dictionary.primary_key"
+    },
+    "self_check": {
+      "all_passed": true,
+      "checks": [
+        {
+          "check": "present_count:sample_id",
+          "reported": 5,
+          "recomputed": 5,
+          "pass": true
+        },
+        {
+          "check": "missing_count:sample_id",
+          "reported": 0,
+          "recomputed": 0,
+          "pass": true
+        },
+        {
+          "check": "valid_count:sample_id",
+          "reported": 5,
+          "recomputed": 5,
+          "pass": true
+        },
+        {
+          "check": "present_count:site",
+          "reported": 5,
+          "recomputed": 5,
+          "pass": true
+        },
+        {
+          "check": "missing_count:site",
+          "reported": 0,
+          "recomputed": 0,
+          "pass": true
+        },
+        {
+          "check": "valid_count:site",
+          "reported": 5,
+          "recomputed": 5,
+          "pass": true
+        },
+        {
+          "check": "present_count:collection_date",
+          "reported": 5,
+          "recomputed": 5,
+          "pass": true
+        },
+        {
+          "check": "missing_count:collection_date",
+          "reported": 0,
+          "recomputed": 0,
+          "pass": true
+        },
+        {
+          "check": "valid_count:collection_date",
+          "reported": 5,
+          "recomputed": 5,
+          "pass": true
+        },
+        {
+          "check": "present_count:pH",
+          "reported": 3,
+          "recomputed": 3,
+          "pass": true
+        },
+        {
+          "check": "missing_count:pH",
+          "reported": 2,
+          "recomputed": 2,
+          "pass": true
+        },
+        {
+          "check": "valid_count:pH",
+          "reported": 3,
+          "recomputed": 3,
+          "pass": true
+        },
+        {
+          "check": "present_count:NO3_mgL",
+          "reported": 4,
+          "recomputed": 4,
+          "pass": true
+        },
+        {
+          "check": "missing_count:NO3_mgL",
+          "reported": 1,
+          "recomputed": 1,
+          "pass": true
+        },
+        {
+          "check": "valid_count:NO3_mgL",
+          "reported": 4,
+          "recomputed": 4,
+          "pass": true
+        },
+        {
+          "check": "present_count:Hg_ugL",
+          "reported": 4,
+          "recomputed": 4,
+          "pass": true
+        },
+        {
+          "check": "missing_count:Hg_ugL",
+          "reported": 1,
+          "recomputed": 1,
+          "pass": true
+        },
+        {
+          "check": "valid_count:Hg_ugL",
+          "reported": 4,
+          "recomputed": 4,
+          "pass": true
+        },
+        {
+          "check": "row_count",
+          "reported": 4,
+          "recomputed": 4,
+          "pass": true
+        }
+      ]
+    }
+  }
+}

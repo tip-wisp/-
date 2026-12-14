@@ -1,0 +1,5 @@
+sample_id,site,collection_date,pH,NO3_mgL,Hg_ugL
+S-01,Zurich,2021-03-05,7.2,12.5,0.8
+S-02,Zürich,2021-03-07,,0.45,1.2
+S-03,Bern,2021-03-08,,,2
+S-04,Bern,2021-03-09,6.9,0,

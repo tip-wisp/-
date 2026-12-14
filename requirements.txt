@@ -1,0 +1,10 @@
+# The cleaning skill runs on the Python standard library only.
+# Nothing to install; this file exists so the ARM manifest's dependency
+# declaration is accurate rather than missing.
+#
+# Verified on CPython 3.12 and 3.14:
+#   - decimal, csv, json, re, hashlib, unicodedata, datetime  (stdlib)
+#   - compression.zstd is NOT imported by the skill; it is used only by the
+#     local trace exporter, which is not part of this submission.
+#
+# No pandas, numpy, scipy, openpyxl or yaml is required at run time.

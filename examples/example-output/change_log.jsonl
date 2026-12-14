@@ -1,0 +1,6 @@
+{"row_index": 2, "column": "site", "raw_value": "ZÃ¼rich", "cleaned_value": "Zürich", "reason": "mojibake_repaired", "rule_source": "encoding"}
+{"row_index": 1, "column": "sample_id", "raw_value": "s-01 ", "cleaned_value": "s-01", "reason": "text_normalized", "rule_source": "encoding"}
+{"row_index": 2, "column": "site", "raw_value": "ZÃ¼rich", "cleaned_value": "Zürich", "reason": "text_normalized", "rule_source": "encoding"}
+{"row_index": 1, "column": "collection_date", "raw_value": "05/03/2021", "cleaned_value": "2021-03-05", "reason": "date_normalized", "rule_source": "date_parser"}
+{"row_index": 2, "column": "collection_date", "raw_value": "2021/3/7", "cleaned_value": "2021-03-07", "reason": "date_normalized", "rule_source": "date_parser"}
+{"row_index": 3, "column": "Hg_ugL", "raw_value": "0.002 mg/L", "cleaned_value": 2, "reason": "unit_conversion", "rule_source": "dictionary.unit"}

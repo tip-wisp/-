@@ -1,0 +1,21 @@
+# Python bytecode is never committed: the graded package must contain text only.
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local run artifacts (the committed example output stays, it is part of the docs).
+/tmp/
+/out/
+/output/
+
+# Editor and OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Never commit credentials
+.env
+*.key
+token
+playground-arm.zip
