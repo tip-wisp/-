@@ -1,0 +1,11 @@
+# The statistics skill runs on the Python standard library only.
+# Nothing to install; this file exists so the dependency declaration is
+# accurate rather than missing.
+#
+# Verified on CPython 3.12 and 3.14:
+#   - math, random, json, csv, sqlite3, re, hashlib, argparse  (stdlib)
+#   - scipy/numpy/pandas are used ONLY in tests/run_checks.py as an
+#     independent cross-check of the self-implemented engine; they are
+#     never imported by scripts/ and are not a runtime dependency.
+#
+# No pandas, numpy, scipy, matplotlib or openpyxl is required at run time.

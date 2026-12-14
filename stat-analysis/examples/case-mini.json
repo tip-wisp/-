@@ -1,0 +1,42 @@
+{
+  "case_id": "example-two-group",
+  "task": "Compare the outcome 'score' between the 'treatment' and 'control' groups, report the effect size and a confidence interval.",
+  "data_dictionary": {
+    "subject_id": {"type": "string", "role": "id", "description": "participant identifier"},
+    "group": {"type": "categorical", "role": "factor", "description": "treatment assignment"},
+    "score": {"type": "number", "unit": "arbitrary units", "description": "primary outcome"},
+    "baseline": {"type": "number", "unit": "arbitrary units", "description": "pre-treatment score"}
+  },
+  "records": [
+    {"subject_id": "s01", "group": "control", "score": 10.1, "baseline": 9.8},
+    {"subject_id": "s02", "group": "control", "score": 10.9, "baseline": 10.2},
+    {"subject_id": "s03", "group": "control", "score": 9.6, "baseline": 9.4},
+    {"subject_id": "s04", "group": "control", "score": 10.4, "baseline": 10.0},
+    {"subject_id": "s05", "group": "control", "score": 10.8, "baseline": 10.5},
+    {"subject_id": "s06", "group": "control", "score": 9.9, "baseline": 9.7},
+    {"subject_id": "s07", "group": "control", "score": 10.3, "baseline": 10.1},
+    {"subject_id": "s08", "group": "control", "score": 10.0, "baseline": 9.9},
+    {"subject_id": "s09", "group": "control", "score": 10.6, "baseline": 10.3},
+    {"subject_id": "s10", "group": "control", "score": 9.8, "baseline": 9.5},
+    {"subject_id": "s11", "group": "control", "score": "", "baseline": 10.0},
+    {"subject_id": "t01", "group": "treatment", "score": 12.2, "baseline": 10.0},
+    {"subject_id": "t02", "group": "treatment", "score": 13.1, "baseline": 10.4},
+    {"subject_id": "t03", "group": "treatment", "score": 11.8, "baseline": 9.9},
+    {"subject_id": "t04", "group": "treatment", "score": 12.6, "baseline": 10.2},
+    {"subject_id": "t05", "group": "treatment", "score": 13.0, "baseline": 10.6},
+    {"subject_id": "t06", "group": "treatment", "score": 12.4, "baseline": 10.1},
+    {"subject_id": "t07", "group": "treatment", "score": 11.9, "baseline": 9.8},
+    {"subject_id": "t08", "group": "treatment", "score": 12.8, "baseline": 10.5},
+    {"subject_id": "t09", "group": "treatment", "score": 12.1, "baseline": 10.0},
+    {"subject_id": "t10", "group": "treatment", "score": 13.3, "baseline": 10.7},
+    {"subject_id": "s01", "group": "control", "score": 10.1, "baseline": 9.8}
+  ],
+  "output_contract": {
+    "descriptive_statistics": "summary statistics per field",
+    "test_results": "inferential test results",
+    "effect_size": "effect size with confidence interval",
+    "interpretation": "researcher-facing interpretation",
+    "cleaned_table": "data after duplicate removal",
+    "status": "success | partial | failed"
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "analysis": "score~group",
+    "recommended": [
+      "box plot",
+      "violin plot",
+      "strip plot"
+    ],
+    "rationale": "compare a continuous outcome across two groups",
+    "avoid": [
+      "bar chart with error bars hiding the distribution"
+    ]
+  },
+  {
+    "analysis": "baseline~group",
+    "recommended": [
+      "box plot",
+      "violin plot",
+      "strip plot"
+    ],
+    "rationale": "compare a continuous outcome across two groups",
+    "avoid": [
+      "bar chart with error bars hiding the distribution"
+    ]
+  }
+]

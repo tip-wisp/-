@@ -1,0 +1,661 @@
+{
+  "case_id": "example-two-group",
+  "descriptive_statistics": {
+    "score": {
+      "n": 20,
+      "mean": 11.379999999999999,
+      "sd": 1.2597409925937364,
+      "sem": 0.28168664934826537,
+      "median": 11.350000000000001,
+      "q1": 10.25,
+      "q3": 12.450000000000001,
+      "iqr": 2.200000000000001,
+      "min": 9.6,
+      "max": 13.3,
+      "skewness": 0.07469300357780036,
+      "kurtosis": -1.5125146062813881,
+      "ci_mean_95": [
+        10.7904230671084,
+        11.969576932891599
+      ],
+      "ci_mean_level": 0.95
+    },
+    "baseline": {
+      "n": 21,
+      "mean": 10.076190476190476,
+      "sd": 0.3448256978601824,
+      "sem": 0.07524713628620276,
+      "median": 10.0,
+      "q1": 9.9,
+      "q3": 10.3,
+      "iqr": 0.40000000000000036,
+      "min": 9.4,
+      "max": 10.7,
+      "skewness": -0.026057104553708823,
+      "kurtosis": -0.5558327983167315,
+      "ci_mean_95": [
+        9.919227700386022,
+        10.23315325199493
+      ],
+      "ci_mean_level": 0.95
+    }
+  },
+  "test_results": [
+    {
+      "id": "score~group",
+      "design": "two-group",
+      "outcome": "score",
+      "factor": "group",
+      "group_levels": [
+        "control",
+        "treatment"
+      ],
+      "test": {
+        "method": "student-t",
+        "statistic": -10.604969807377318,
+        "pvalue": 3.589985642094007e-09,
+        "df": 18,
+        "mean_diff": -2.2799999999999994,
+        "n1": 10,
+        "n2": 10
+      },
+      "effect_size": {
+        "name": "hedges-g",
+        "value": -4.542291465990818,
+        "ci": [
+          -6.181254974086336,
+          -2.9033279578953
+        ],
+        "ci_level": 0.95,
+        "ci_method": "hedges-olkin-large-sample",
+        "correction_j": 0.9577464788732395,
+        "direction": "a - b"
+      },
+      "interpretation": "student-t between 'control' and 'treatment': statistic = -10.605, p=3.59e-09. Effect size hedges-g = -4.542 (95% CI -6.181..-2.903). Conventional magnitude label: large. The difference is statistically significant at alpha=0.05. This is not proof of a real effect and says nothing about practical importance; judge importance by the effect size and its confidence interval, not the p-value.",
+      "assumptions": {
+        "normality": {
+          "control": {
+            "method": "dagostino-pearson",
+            "statistic": 0.8855652132086875,
+            "pvalue": 0.6422468121279765,
+            "df": 2.0,
+            "z_skewness": 0.281868514427684,
+            "z_kurtosis": -0.8978392694591933
+          },
+          "treatment": {
+            "method": "dagostino-pearson",
+            "statistic": 1.5943060265145252,
+            "pvalue": 0.45061002043108056,
+            "df": 2.0,
+            "z_skewness": 0.12138382453033136,
+            "z_kurtosis": -1.256810245684254
+          }
+        },
+        "homogeneity": {
+          "method": "brown-forsythe",
+          "center": "median",
+          "statistic": 0.6075949367088589,
+          "pvalue": 0.4458232619929968,
+          "df1": 1,
+          "df2": 18
+        }
+      },
+      "group_sizes": {
+        "control": 10,
+        "treatment": 10
+      },
+      "unit": "arbitrary units",
+      "sensitivity": {
+        "description": "re-run with statistical outliers excluded",
+        "test": {
+          "method": "student-t",
+          "statistic": -10.604969807377318,
+          "pvalue": 3.589985642094007e-09,
+          "df": 18,
+          "mean_diff": -2.2799999999999994,
+          "n1": 10,
+          "n2": 10
+        },
+        "n_removed": {
+          "control": 0,
+          "treatment": 0
+        },
+        "conclusion_changes": false
+      }
+    },
+    {
+      "id": "baseline~group",
+      "design": "two-group",
+      "outcome": "baseline",
+      "factor": "group",
+      "group_levels": [
+        "control",
+        "treatment"
+      ],
+      "test": {
+        "method": "student-t",
+        "statistic": -1.944851891483935,
+        "pvalue": 0.06674546280972482,
+        "df": 19,
+        "mean_diff": -0.2745454545454553,
+        "n1": 11,
+        "n2": 10
+      },
+      "effect_size": {
+        "name": "hedges-g",
+        "value": -0.8157762763731938,
+        "ci": [
+          -1.6741126030780609,
+          0.04256005033167323
+        ],
+        "ci_level": 0.95,
+        "ci_method": "hedges-olkin-large-sample",
+        "correction_j": 0.96,
+        "direction": "a - b"
+      },
+      "interpretation": "student-t between 'control' and 'treatment': statistic = -1.94485, p=0.06675. Effect size hedges-g = -0.8158 (95% CI -1.674..0.04256). Conventional magnitude label: large. No statistically significant difference at alpha=0.05; a non-significant result is not evidence of 'no difference', only that the data are insufficient to detect one at the tested precision. Judge practical importance by the effect size and its confidence interval, not the p-value.",
+      "assumptions": {
+        "normality": {
+          "control": {
+            "method": "dagostino-pearson",
+            "statistic": 0.07867070662994469,
+            "pvalue": 0.9614282369319627,
+            "df": 2.0,
+            "z_skewness": -0.1729645972884692,
+            "z_kurtosis": -0.2208029771420267
+          },
+          "treatment": {
+            "method": "dagostino-pearson",
+            "statistic": 1.7469292163427559,
+            "pvalue": 0.41750255782987244,
+            "df": 2.0,
+            "z_skewness": 0.43639606465396225,
+            "z_kurtosis": -1.247592758514288
+          }
+        },
+        "homogeneity": {
+          "method": "brown-forsythe",
+          "center": "median",
+          "statistic": 0.004378468688187515,
+          "pvalue": 0.9479337936488027,
+          "df1": 1,
+          "df2": 19
+        }
+      },
+      "group_sizes": {
+        "control": 11,
+        "treatment": 10
+      },
+      "unit": "arbitrary units",
+      "sensitivity": {
+        "description": "re-run with statistical outliers excluded",
+        "test": {
+          "method": "student-t",
+          "statistic": -1.944851891483935,
+          "pvalue": 0.06674546280972482,
+          "df": 19,
+          "mean_diff": -0.2745454545454553,
+          "n1": 11,
+          "n2": 10
+        },
+        "n_removed": {
+          "control": 0,
+          "treatment": 0
+        },
+        "conclusion_changes": false
+      }
+    }
+  ],
+  "effect_size": [
+    {
+      "name": "hedges-g",
+      "value": -4.542291465990818,
+      "ci": [
+        -6.181254974086336,
+        -2.9033279578953
+      ],
+      "ci_level": 0.95,
+      "ci_method": "hedges-olkin-large-sample",
+      "correction_j": 0.9577464788732395,
+      "direction": "a - b"
+    },
+    {
+      "name": "hedges-g",
+      "value": -0.8157762763731938,
+      "ci": [
+        -1.6741126030780609,
+        0.04256005033167323
+      ],
+      "ci_level": 0.95,
+      "ci_method": "hedges-olkin-large-sample",
+      "correction_j": 0.96,
+      "direction": "a - b"
+    }
+  ],
+  "interpretation": [
+    "student-t between 'control' and 'treatment': statistic = -10.605, p=3.59e-09. Effect size hedges-g = -4.542 (95% CI -6.181..-2.903). Conventional magnitude label: large. The difference is statistically significant at alpha=0.05. This is not proof of a real effect and says nothing about practical importance; judge importance by the effect size and its confidence interval, not the p-value.",
+    "student-t between 'control' and 'treatment': statistic = -1.94485, p=0.06675. Effect size hedges-g = -0.8158 (95% CI -1.674..0.04256). Conventional magnitude label: large. No statistically significant difference at alpha=0.05; a non-significant result is not evidence of 'no difference', only that the data are insufficient to detect one at the tested precision. Judge practical importance by the effect size and its confidence interval, not the p-value."
+  ],
+  "cleaned_table": [
+    {
+      "subject_id": "s01",
+      "group": "control",
+      "score": 10.1,
+      "baseline": 9.8
+    },
+    {
+      "subject_id": "s02",
+      "group": "control",
+      "score": 10.9,
+      "baseline": 10.2
+    },
+    {
+      "subject_id": "s03",
+      "group": "control",
+      "score": 9.6,
+      "baseline": 9.4
+    },
+    {
+      "subject_id": "s04",
+      "group": "control",
+      "score": 10.4,
+      "baseline": 10.0
+    },
+    {
+      "subject_id": "s05",
+      "group": "control",
+      "score": 10.8,
+      "baseline": 10.5
+    },
+    {
+      "subject_id": "s06",
+      "group": "control",
+      "score": 9.9,
+      "baseline": 9.7
+    },
+    {
+      "subject_id": "s07",
+      "group": "control",
+      "score": 10.3,
+      "baseline": 10.1
+    },
+    {
+      "subject_id": "s08",
+      "group": "control",
+      "score": 10.0,
+      "baseline": 9.9
+    },
+    {
+      "subject_id": "s09",
+      "group": "control",
+      "score": 10.6,
+      "baseline": 10.3
+    },
+    {
+      "subject_id": "s10",
+      "group": "control",
+      "score": 9.8,
+      "baseline": 9.5
+    },
+    {
+      "subject_id": "s11",
+      "group": "control",
+      "score": null,
+      "baseline": 10.0
+    },
+    {
+      "subject_id": "t01",
+      "group": "treatment",
+      "score": 12.2,
+      "baseline": 10.0
+    },
+    {
+      "subject_id": "t02",
+      "group": "treatment",
+      "score": 13.1,
+      "baseline": 10.4
+    },
+    {
+      "subject_id": "t03",
+      "group": "treatment",
+      "score": 11.8,
+      "baseline": 9.9
+    },
+    {
+      "subject_id": "t04",
+      "group": "treatment",
+      "score": 12.6,
+      "baseline": 10.2
+    },
+    {
+      "subject_id": "t05",
+      "group": "treatment",
+      "score": 13.0,
+      "baseline": 10.6
+    },
+    {
+      "subject_id": "t06",
+      "group": "treatment",
+      "score": 12.4,
+      "baseline": 10.1
+    },
+    {
+      "subject_id": "t07",
+      "group": "treatment",
+      "score": 11.9,
+      "baseline": 9.8
+    },
+    {
+      "subject_id": "t08",
+      "group": "treatment",
+      "score": 12.8,
+      "baseline": 10.5
+    },
+    {
+      "subject_id": "t09",
+      "group": "treatment",
+      "score": 12.1,
+      "baseline": 10.0
+    },
+    {
+      "subject_id": "t10",
+      "group": "treatment",
+      "score": 13.3,
+      "baseline": 10.7
+    }
+  ],
+  "status": "partial",
+  "sources": [
+    {
+      "path": "D:\\DeepSeek Harness\\dhs\\stat-analysis\\examples\\case-mini.json",
+      "sha256": "634d2cfbfce0fcca4a502fb776b411702bdb256e8c7988e8c87e24ab537f4838",
+      "db_path": null,
+      "records_source": {
+        "key": "records",
+        "kind": "list_of_records"
+      }
+    }
+  ],
+  "uncertainty": [
+    "1 duplicate records (identical across all fields) were removed so the sample size is not inflated.",
+    "Missing values were counted per field and excluded analysis-wise (listwise per test), never replaced by 0 or imputed."
+  ],
+  "limits": [
+    "1 duplicate records (identical across all fields) were removed so the sample size is not inflated.",
+    "Missing values were counted per field and excluded analysis-wise (listwise per test), never replaced by 0 or imputed."
+  ],
+  "change_records": {
+    "n_changes": 1,
+    "log": "change_log.jsonl",
+    "basis": "duplicate removal is recorded; missing/outlier handling is counted and disclosed, never silent"
+  },
+  "contract_fields_filled": {
+    "descriptive_statistics": "descriptive",
+    "test_results": "analyses",
+    "effect_size": "effect_sizes",
+    "interpretation": "interpretation",
+    "cleaned_table": "cleaned_table",
+    "status": "status"
+  },
+  "report": {
+    "data_quality": {
+      "missing": {
+        "subject_id": 0,
+        "group": 0,
+        "score": 1,
+        "baseline": 0
+      },
+      "missing_total": 1,
+      "outliers": {
+        "score": [],
+        "baseline": []
+      },
+      "outlier_total": 0,
+      "duplicates": {
+        "keys": [
+          "subject_id",
+          "group",
+          "score",
+          "baseline"
+        ],
+        "groups": 1,
+        "removed": 1
+      }
+    },
+    "descriptive": {
+      "score": {
+        "n": 20,
+        "mean": 11.379999999999999,
+        "sd": 1.2597409925937364,
+        "sem": 0.28168664934826537,
+        "median": 11.350000000000001,
+        "q1": 10.25,
+        "q3": 12.450000000000001,
+        "iqr": 2.200000000000001,
+        "min": 9.6,
+        "max": 13.3,
+        "skewness": 0.07469300357780036,
+        "kurtosis": -1.5125146062813881,
+        "ci_mean_95": [
+          10.7904230671084,
+          11.969576932891599
+        ],
+        "ci_mean_level": 0.95
+      },
+      "baseline": {
+        "n": 21,
+        "mean": 10.076190476190476,
+        "sd": 0.3448256978601824,
+        "sem": 0.07524713628620276,
+        "median": 10.0,
+        "q1": 9.9,
+        "q3": 10.3,
+        "iqr": 0.40000000000000036,
+        "min": 9.4,
+        "max": 10.7,
+        "skewness": -0.026057104553708823,
+        "kurtosis": -0.5558327983167315,
+        "ci_mean_95": [
+          9.919227700386022,
+          10.23315325199493
+        ],
+        "ci_mean_level": 0.95
+      }
+    },
+    "analyses": [
+      {
+        "id": "score~group",
+        "design": "two-group",
+        "outcome": "score",
+        "factor": "group",
+        "group_levels": [
+          "control",
+          "treatment"
+        ],
+        "test": {
+          "method": "student-t",
+          "statistic": -10.604969807377318,
+          "pvalue": 3.589985642094007e-09,
+          "df": 18,
+          "mean_diff": -2.2799999999999994,
+          "n1": 10,
+          "n2": 10
+        },
+        "effect_size": {
+          "name": "hedges-g",
+          "value": -4.542291465990818,
+          "ci": [
+            -6.181254974086336,
+            -2.9033279578953
+          ],
+          "ci_level": 0.95,
+          "ci_method": "hedges-olkin-large-sample",
+          "correction_j": 0.9577464788732395,
+          "direction": "a - b"
+        },
+        "interpretation": "student-t between 'control' and 'treatment': statistic = -10.605, p=3.59e-09. Effect size hedges-g = -4.542 (95% CI -6.181..-2.903). Conventional magnitude label: large. The difference is statistically significant at alpha=0.05. This is not proof of a real effect and says nothing about practical importance; judge importance by the effect size and its confidence interval, not the p-value.",
+        "assumptions": {
+          "normality": {
+            "control": {
+              "method": "dagostino-pearson",
+              "statistic": 0.8855652132086875,
+              "pvalue": 0.6422468121279765,
+              "df": 2.0,
+              "z_skewness": 0.281868514427684,
+              "z_kurtosis": -0.8978392694591933
+            },
+            "treatment": {
+              "method": "dagostino-pearson",
+              "statistic": 1.5943060265145252,
+              "pvalue": 0.45061002043108056,
+              "df": 2.0,
+              "z_skewness": 0.12138382453033136,
+              "z_kurtosis": -1.256810245684254
+            }
+          },
+          "homogeneity": {
+            "method": "brown-forsythe",
+            "center": "median",
+            "statistic": 0.6075949367088589,
+            "pvalue": 0.4458232619929968,
+            "df1": 1,
+            "df2": 18
+          }
+        },
+        "group_sizes": {
+          "control": 10,
+          "treatment": 10
+        },
+        "unit": "arbitrary units",
+        "sensitivity": {
+          "description": "re-run with statistical outliers excluded",
+          "test": {
+            "method": "student-t",
+            "statistic": -10.604969807377318,
+            "pvalue": 3.589985642094007e-09,
+            "df": 18,
+            "mean_diff": -2.2799999999999994,
+            "n1": 10,
+            "n2": 10
+          },
+          "n_removed": {
+            "control": 0,
+            "treatment": 0
+          },
+          "conclusion_changes": false
+        }
+      },
+      {
+        "id": "baseline~group",
+        "design": "two-group",
+        "outcome": "baseline",
+        "factor": "group",
+        "group_levels": [
+          "control",
+          "treatment"
+        ],
+        "test": {
+          "method": "student-t",
+          "statistic": -1.944851891483935,
+          "pvalue": 0.06674546280972482,
+          "df": 19,
+          "mean_diff": -0.2745454545454553,
+          "n1": 11,
+          "n2": 10
+        },
+        "effect_size": {
+          "name": "hedges-g",
+          "value": -0.8157762763731938,
+          "ci": [
+            -1.6741126030780609,
+            0.04256005033167323
+          ],
+          "ci_level": 0.95,
+          "ci_method": "hedges-olkin-large-sample",
+          "correction_j": 0.96,
+          "direction": "a - b"
+        },
+        "interpretation": "student-t between 'control' and 'treatment': statistic = -1.94485, p=0.06675. Effect size hedges-g = -0.8158 (95% CI -1.674..0.04256). Conventional magnitude label: large. No statistically significant difference at alpha=0.05; a non-significant result is not evidence of 'no difference', only that the data are insufficient to detect one at the tested precision. Judge practical importance by the effect size and its confidence interval, not the p-value.",
+        "assumptions": {
+          "normality": {
+            "control": {
+              "method": "dagostino-pearson",
+              "statistic": 0.07867070662994469,
+              "pvalue": 0.9614282369319627,
+              "df": 2.0,
+              "z_skewness": -0.1729645972884692,
+              "z_kurtosis": -0.2208029771420267
+            },
+            "treatment": {
+              "method": "dagostino-pearson",
+              "statistic": 1.7469292163427559,
+              "pvalue": 0.41750255782987244,
+              "df": 2.0,
+              "z_skewness": 0.43639606465396225,
+              "z_kurtosis": -1.247592758514288
+            }
+          },
+          "homogeneity": {
+            "method": "brown-forsythe",
+            "center": "median",
+            "statistic": 0.004378468688187515,
+            "pvalue": 0.9479337936488027,
+            "df1": 1,
+            "df2": 19
+          }
+        },
+        "group_sizes": {
+          "control": 11,
+          "treatment": 10
+        },
+        "unit": "arbitrary units",
+        "sensitivity": {
+          "description": "re-run with statistical outliers excluded",
+          "test": {
+            "method": "student-t",
+            "statistic": -1.944851891483935,
+            "pvalue": 0.06674546280972482,
+            "df": 19,
+            "mean_diff": -0.2745454545454553,
+            "n1": 11,
+            "n2": 10
+          },
+          "n_removed": {
+            "control": 0,
+            "treatment": 0
+          },
+          "conclusion_changes": false
+        }
+      }
+    ],
+    "self_check": {
+      "all_passed": true,
+      "checks": [
+        {
+          "check": "row_count",
+          "reported": 21,
+          "recomputed": 21,
+          "pass": true
+        },
+        {
+          "check": "missing_total",
+          "reported": 1,
+          "recomputed": 1,
+          "pass": true
+        },
+        {
+          "check": "analysis:score~group",
+          "reported": "student-t",
+          "recomputed": "student-t",
+          "pass": true
+        },
+        {
+          "check": "analysis:baseline~group",
+          "reported": "student-t",
+          "recomputed": "student-t",
+          "pass": true
+        }
+      ]
+    }
+  }
+}
