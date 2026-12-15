@@ -8,6 +8,7 @@ figure can be checked against the source data.
 
 import os
 
+import preview
 import sigtest
 import svg
 import vizstats
@@ -108,13 +109,21 @@ def _panel_label(i):
     return chr(ord("a") + i)
 
 
-def render(case, out_dir):
-    """Render all planned figures. Returns a list of figure records."""
+def render(case, out_dir, with_preview=True):
+    """Render all planned figures. Returns a list of figure records.
+
+    ``with_preview=False`` skips the matplotlib PNG pass (used to produce a
+    text-only example bundle); the runtime keeps it enabled so reviewers get a
+    rendered preview beside each editable SVG.
+    """
     os.makedirs(os.path.join(out_dir, "figures"), exist_ok=True)
     specs = plan(case)
     figures = []
     for idx, spec in enumerate(specs):
         label = _panel_label(idx)
+        fname = "fig_%s_%s.svg" % (label, _slug(spec.get("outcome") or spec.get("type")))
+        png_name = fname[:-4] + ".png"
+        preview_rel = None
         try:
             if spec["type"] == "box":
                 groups = _numeric_by_group(case, spec["factor"], spec["outcome"])
@@ -126,6 +135,12 @@ def render(case, out_dir):
                     keys, [groups[k] for k in keys],
                     title="%s by %s" % (spec["outcome"], spec["factor"]),
                     xlabel=spec["factor"], ylabel=ylabel, sig=sig)
+                if with_preview and preview.box_preview(
+                        keys, [groups[k] for k in keys],
+                        os.path.join(out_dir, "figures", png_name),
+                        title="%s by %s" % (spec["outcome"], spec["factor"]),
+                        xlabel=spec["factor"], ylabel=ylabel, sig=sig):
+                    preview_rel = "figures/%s" % png_name
                 caption = _box_caption(spec, keys, groups, sig)
             elif spec["type"] == "scatter":
                 xs = [float(r[spec["x"]]) for r in case.rows
@@ -145,6 +160,13 @@ def render(case, out_dir):
                     xs, ys, color, title="%s vs %s" % (spec["y"], spec["x"]),
                     xlabel=spec["x"] + ((" (%s)" % ux) if ux else ""),
                     ylabel=spec["y"] + ((" (%s)" % uy) if uy else ""))
+                if with_preview and preview.scatter_preview(
+                        xs, ys, color,
+                        os.path.join(out_dir, "figures", png_name),
+                        title="%s vs %s" % (spec["y"], spec["x"]),
+                        xlabel=spec["x"] + ((" (%s)" % ux) if ux else ""),
+                        ylabel=spec["y"] + ((" (%s)" % uy) if uy else "")):
+                    preview_rel = "figures/%s" % png_name
                 caption = _scatter_caption(spec, n)
             elif spec["type"] == "heatmap":
                 cols = spec["cols"]
@@ -152,6 +174,11 @@ def render(case, out_dir):
                 short = [c if len(c) <= 12 else c[:11] + "…" for c in cols]
                 svg_text, mapping = svg.heatmap_chart(
                     matrix, short, short, title="Pearson correlation matrix")
+                if with_preview and preview.heatmap_preview(
+                        matrix, short, short,
+                        os.path.join(out_dir, "figures", png_name),
+                        title="Pearson correlation matrix"):
+                    preview_rel = "figures/%s" % png_name
                 caption = _heatmap_caption(spec, cols)
             elif spec["type"] == "hist":
                 vals = [_num_v(r.get(spec["col"])) for r in case.rows]
@@ -161,6 +188,12 @@ def render(case, out_dir):
                     vals, title="Distribution of %s" % spec["col"],
                     xlabel=spec["col"] + ((" (%s)" % unit) if unit else ""),
                     ylabel="count")
+                if with_preview and preview.hist_preview(
+                        vals, os.path.join(out_dir, "figures", png_name),
+                        title="Distribution of %s" % spec["col"],
+                        xlabel=spec["col"] + ((" (%s)" % unit) if unit else ""),
+                        ylabel="count"):
+                    preview_rel = "figures/%s" % png_name
                 caption = _hist_caption(spec, len(vals))
             else:
                 continue
@@ -169,11 +202,11 @@ def render(case, out_dir):
                             "status": "failed", "error": str(exc), "spec": spec,
                             "caption": "Figure could not be rendered: %s" % exc})
             continue
-        fname = "fig_%s_%s.svg" % (label, _slug(spec.get("outcome") or spec.get("type")))
         with open(os.path.join(out_dir, "figures", fname), "w", encoding="utf-8") as fh:
             fh.write(svg_text)
         figures.append({"id": "fig-%s" % label, "type": spec["type"],
                         "panel": label, "path": "figures/%s" % fname,
+                        "preview": preview_rel,
                         "caption": caption, "status": "ok",
                         "data_mapping": mapping, "spec": spec})
     return figures

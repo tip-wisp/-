@@ -17,7 +17,8 @@ If that path is missing, `run.py` is in the same directory as this SKILL.md.
 
 - `result.json` — structured result: figures, data_quality, status, captions, consistency
 - `report.md` — chart choice rationale, captions, limits
-- `figures/*.svg` — the actual vector figures (box / scatter / histogram / heatmap / bar / line)
+- `figures/*.svg` — editable vector figures (box / scatter / histogram / heatmap)
+- `figures/*.png` — 300 dpi rendered previews of the same figures (skipped if matplotlib is unavailable)
 - `cleaned_table.csv`, `change_log.jsonl`, `data_quality.json`
 
 ## Rules (do not skip)

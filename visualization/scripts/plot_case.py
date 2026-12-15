@@ -100,6 +100,8 @@ def main(argv=None):
     parser.add_argument("--out", default="/app/output")
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--no-preview", action="store_true",
+                        help="skip the matplotlib PNG preview pass (text-only output)")
     args = parser.parse_args(argv)
 
     if not os.path.isfile(args.case):
@@ -129,7 +131,7 @@ def main(argv=None):
         print(json.dumps(summary, ensure_ascii=False, indent=2, default=str))
         return 0 if case.rows else 1
 
-    figures = charts.render(case, args.out)
+    figures = charts.render(case, args.out, with_preview=not args.no_preview)
     cons = consistency.check(case, figures)
     limits = []
     if dq["missing_total"]:

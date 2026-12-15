@@ -1,3 +1,13 @@
-# research-visualization has no third-party runtime dependencies.
-# All modules use the Python standard library only (scipy is used solely in
-# tests/run_checks.py to cross-validate the statistical functions).
+# research-visualization runtime dependencies
+#
+# Core rendering (SVG + statistics + consistency) is pure standard library and
+# has no third-party requirement.
+#
+# PNG previews are OPTIONAL: when matplotlib is available (the platform's
+# "scientific-python" image provides it), figures/*.png is also written at 300
+# dpi. When matplotlib is missing, the SVG pipeline still runs and the result
+# records "preview": null.
+#
+# Tests use scipy only to cross-validate the statistical functions.
+
+matplotlib>=3.6  # optional: 300 dpi PNG previews (skipped gracefully if absent)

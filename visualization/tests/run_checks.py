@@ -10,6 +10,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -109,7 +110,7 @@ import plot_case  # noqa: E402
 dq, cleaned, changes = plot_case.data_quality(case)
 case.cleaned_rows = cleaned
 ok(dq["duplicates"]["removed"] == 1, "example duplicate detected and removed")
-out = os.path.join(ROOT, "examples", "example-output")
+out = os.path.join(tempfile.mkdtemp(prefix="viz-check-"), "output")
 figures = charts.render(case, out)
 ok(len(figures) >= 4, "at least four figures rendered")
 cons = consistency.check(case, figures)
@@ -122,6 +123,22 @@ ok([f["path"] for f in figures] == [f["path"] for f in figures2],
 svg_a = open(os.path.join(out, figures[0]["path"]), encoding="utf-8").read()
 svg_a2 = open(os.path.join(out, figures2[0]["path"]), encoding="utf-8").read()
 ok(svg_a == svg_a2, "SVG bytes are deterministic")
+
+# ---------------------------------------------------------------------------
+# 4b. PNG previews (optional matplotlib bridge)
+# ---------------------------------------------------------------------------
+import preview  # noqa: E402
+ok_ok = [f for f in figures if f.get("status") == "ok"]
+if preview.available():
+    ok(len([f for f in ok_ok if f.get("preview")]) == len(ok_ok),
+       "every rendered figure has a PNG preview path")
+    png_path = os.path.join(out, ok_ok[0]["preview"])
+    ok(os.path.isfile(png_path) and os.path.getsize(png_path) > 0,
+       "PNG preview file exists and is non-empty")
+    ok(open(png_path, "rb").read(8) == b"\x89PNG\r\n\x1a\n", "PNG magic bytes")
+else:
+    ok(all(f.get("preview") is None for f in ok_ok),
+       "no preview recorded when matplotlib is unavailable")
 
 # ---------------------------------------------------------------------------
 # 5. SVG validity and categorical-axis correctness
@@ -144,7 +161,8 @@ ok("sepal_length (cm)" in box_text, "unit appears on the axis label")
 ok("-0.5" not in box_text, "no numeric x ticks on a categorical axis")
 
 # ---------------------------------------------------------------------------
-# 6. scripts must not import matplotlib/scipy (pure stdlib at runtime)
+# 6. core modules stay stdlib-only; preview.py is the sole, conditional
+#    matplotlib bridge (so the SVG pipeline never hard-depends on it)
 # ---------------------------------------------------------------------------
 for mod in ("svg.py", "charts.py", "palette.py", "vizstats.py", "sigtest.py",
             "consistency.py", "contract.py", "plot_case.py", "tableio.py",
@@ -154,6 +172,11 @@ for mod in ("svg.py", "charts.py", "palette.py", "vizstats.py", "sigtest.py",
        "%s has no matplotlib import" % mod)
     ok("import scipy" not in src and "from scipy" not in src,
        "%s has no scipy import" % mod)
+
+pv_src = open(os.path.join(ROOT, "scripts", "preview.py"), encoding="utf-8").read()
+ok("import matplotlib" in pv_src, "preview.py is the matplotlib bridge")
+ok("try:" in pv_src and "except Exception" in pv_src,
+   "preview.py imports matplotlib conditionally (try/except)")
 
 # ---------------------------------------------------------------------------
 # 7. CLI dry-run reports self_check_passed

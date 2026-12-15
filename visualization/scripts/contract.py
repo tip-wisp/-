@@ -180,6 +180,9 @@ def render_markdown(report, result):
             lines.append("- **%s**: failed (%s)" % (f.get("id"), f.get("error")))
             continue
         lines.append("### %s — %s" % (f.get("panel"), f.get("path")))
+        if f.get("preview"):
+            lines.append("")
+            lines.append("Rendered preview: `%s` (300 dpi PNG)." % f.get("preview"))
         lines.append("")
         lines.append(f.get("caption", ""))
         lines.append("")
