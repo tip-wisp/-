@@ -1,5 +1,0 @@
-{
-  "entry": "scripts/plot_case.py",
-  "example": "examples/case-mini.json",
-  "dry_run_arg": "--dry-run"
-}

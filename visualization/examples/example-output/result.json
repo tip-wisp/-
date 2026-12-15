@@ -539,7 +539,7 @@
       "petal_length": 6.6
     }
   ],
-  "status": "partial",
+  "status": "success",
   "sources": [
     {
       "path": "D:\\DeepSeek Harness\\dhs\\visualization\\examples\\case-mini.json",

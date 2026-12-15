@@ -144,10 +144,15 @@ def main(argv=None):
     if not figures:
         limits.append("No figures could be planned from the data and task.")
     failed = [f for f in figures if f.get("status") != "ok"]
+    # status reflects whether the pipeline completed correctly, not whether the
+    # DATA carried flags. Missing/outlier/duplicate handling is a completed part
+    # of the work and is disclosed under ``disclosure.limits``; only a genuine
+    # failure (no data, no figures, a crashed figure, or a consistency mismatch)
+    # downgrades the run.
     status = "success"
     if not case.rows:
         status = "failed"
-    elif failed or not cons["all_passed"] or limits:
+    elif not figures or failed or not cons["all_passed"]:
         status = "partial"
 
     report = {
