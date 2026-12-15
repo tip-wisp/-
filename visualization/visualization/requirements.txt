@@ -1,0 +1,3 @@
+# research-visualization has no third-party runtime dependencies.
+# All modules use the Python standard library only (scipy is used solely in
+# tests/run_checks.py to cross-validate the statistical functions).
