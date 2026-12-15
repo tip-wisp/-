@@ -1,0 +1,16 @@
+{
+  "case_id": "",
+  "status": "partial",
+  "sources": [],
+  "uncertainty": [],
+  "updated_figures": [],
+  "updated_figure_files": [],
+  "label_check": {
+    "target_languages": [],
+    "bilingual": false,
+    "labels": [],
+    "files": []
+  },
+  "target_languages": [],
+  "summary": ""
+}

@@ -1,0 +1,9 @@
+{
+  "case_id": "demo-text-f2630d48",
+  "output_contract": ["updated_figures", "label_check", "summary"],
+  "input": {
+    "description": "修正图中文字并出中英两个版本",
+    "target_language": ["en", "zh"],
+    "font_family": "Arial"
+  }
+}
